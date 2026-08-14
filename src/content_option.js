@@ -13,26 +13,26 @@ const introdata = {
         second: "Expert in .NET, Next.js, Azure & Enterprise Architecture", 
         third: "Building production-grade, cloud-native solutions"
     },
-    description: "Solution Architect at Universal Motors Ltd with 3 years of professional experience designing and overseeing enterprise-grade full-stack systems. Expert in .NET, Next.js, Azure cloud infrastructure, SQL/NoSQL databases, and end-to-end solution delivery. Led development of multiple production platforms including Dealer Portals, HRMS, and automotive marketplaces with thousands of users. Passionate about clean architecture, scalable design patterns, and bridging business strategy with technical execution.",
+    description: "Solution Architect at Universal Motors Ltd with 3 years of professional experience designing and overseeing enterprise-grade full-stack systems. Expert in .NET, Next.js, Azure cloud infrastructure, SQL/NoSQL databases, and end-to-end solution delivery. Led development of multiple production platforms including Dealer Portals, HRMS, Automotive Marketplaces, and the official Corporate Website & ERP system for Universal Motors Pakistan. Passionate about clean architecture, scalable design patterns, and bridging business strategy with technical execution.",
     your_img_url: "https://raw.githubusercontent.com/Muhammad-Danish-011/Danish-Portfolio/master/src/assets/images/pic.jpg",
 };
 
 const dataabout = {
     title: "Solution Architect & Full Stack Engineer",
-    aboutme: "I am a Solution Architect with 3+ years of hands-on experience in designing, developing, and deploying enterprise-scale web applications. Currently leading architectural decisions at Universal Motors Ltd, I specialize in building secure, scalable, and high-performance systems using .NET, Next.js, and Microsoft Azure.\n\nMy expertise spans the full development lifecycle — from system architecture and cloud infrastructure design to implementation, testing, and production deployment. I've successfully delivered multiple enterprise platforms including dealer portals, HR management systems, and automotive marketplaces, managing everything from requirement analysis to post-deployment monitoring.\n\nWith a strong foundation in both SQL (PostgreSQL, SQL Server, MySQL) and NoSQL databases, combined with Azure cloud services, I focus on creating maintainable, cost-optimized solutions that align with business goals. I'm equally comfortable leading teams, mentoring developers, and making strategic technical decisions that drive organizational growth.\n\nMy technical toolkit includes .NET Core, Next.js, React, TypeScript, Spring Boot, Node.js, and modern cloud platforms like Azure, AWS, and GCP. I have a proven track record of delivering high-quality solutions in e-commerce, automotive, and enterprise domains.\n\nKey achievements include leading the development of Universal Motors Dealer Portal serving 5000+ vehicles, implementing HRMS for 50K+ users, architecting Global Quality Cars Portal with full Azure deployment, and managing cross-functional teams of 5+ developers.",
+    aboutme: "I am a Solution Architect with 3+ years of hands-on experience in designing, developing, and deploying enterprise-scale web applications. Currently leading architectural decisions at Universal Motors Ltd, I specialize in building secure, scalable, and high-performance systems using .NET, Next.js, and Microsoft Azure.\n\nMy expertise spans the full development lifecycle — from system architecture and cloud infrastructure design to implementation, testing, and production deployment. I've successfully delivered multiple enterprise platforms including dealer portals, HR management systems, automotive marketplaces, the official Universal Motors Pakistan website, and a full-scale ERP system deployed on Azure.\n\nWith a strong foundation in both SQL (PostgreSQL, SQL Server, MySQL) and NoSQL databases, combined with Azure cloud services, I focus on creating maintainable, cost-optimized solutions that align with business goals. I'm equally comfortable leading teams, mentoring developers, and making strategic technical decisions that drive organizational growth.\n\nMy technical toolkit includes .NET Core, Next.js, React, TypeScript, Spring Boot, Node.js, and modern cloud platforms like Azure, AWS, and GCP. I have a proven track record of delivering high-quality solutions in e-commerce, automotive, and enterprise domains.\n\nKey achievements include leading the development of Universal Motors Dealer Portal serving 5000+ vehicles, implementing HRMS for 50K+ users, architecting Global Quality Cars Portal with full Azure deployment, and managing cross-functional teams of 5+ developers.",
 };
 
 const worktimeline = [{
     jobtitle: "Solutions Architect",
     where: "Universal Motors Ltd",
     date: "Apr 2026 - Present",
-    description: "Driving technical vision and architectural strategy for enterprise systems. Leading full-cycle development ownership from design patterns to cloud deployment.\n• Architecting scalable solutions using .NET, Next.js, and Azure\n• Managing Azure infrastructure with auto-scaling and cost optimization\n• Implementing CI/CD pipelines with GitHub Actions\n• Leading technical decision-making and system design reviews\n• Mentoring development teams on best practices and architecture patterns"
+    description: "Driving technical vision and architectural strategy for enterprise systems. Leading full-cycle development ownership from design patterns to cloud deployment.\n• Architected and launched the official Universal Motors Pakistan website (universalmotorspakistan.com)\n• Designed and deployed the full-scale ERP System for Universal Motors (erpuml.com) on Azure\n• Architecting scalable solutions using .NET, Next.js, and Azure\n• Managing Azure infrastructure with auto-scaling and cost optimization\n• Implementing CI/CD pipelines with GitHub Actions\n• Leading technical decision-making and system design reviews\n• Mentoring development teams on best practices and architecture patterns"
 },
 {
     jobtitle: "Senior Web Development Manager",
     where: "Universal Motors Ltd",
     date: "Jun 2025 - Mar 2026",
-    description: "Leading cross-functional teams of 5+ developers. Managing full-stack development using Next.js, .NET Core, and SQL Server.\n• Implemented agile workflows and sprint planning\n• Conducted code reviews and performance evaluations\n• Delivered enterprise portals and internal systems\n• Reduced deployment time by 40% through CI/CD automation\n• Mentored junior developers and conducted technical training sessions"
+    description: "Leading cross-functional teams of 5+ developers. Managing full-stack development using Next.js, .NET Core, and SQL Server.\n• Implemented agile workflows and sprint planning\n• Conducted code reviews and performance evaluations\n• Delivered enterprise portals and internal systems (Dealer Portal, HRMS)\n• Reduced deployment time by 40% through CI/CD automation\n• Mentored junior developers and conducted technical training sessions"
 },
 {
     jobtitle: "Full Stack Engineer",
@@ -210,8 +210,30 @@ const projectCategories = [
     "Academic"
 ];
 
-// Featured projects data
+// Featured projects data (COMPLETE LIST - NOTHING SKIPPED)
 const featuredProjects = [
+    {
+        title: "Universal Motors Pakistan (Official)",
+        description: "The official corporate website for Universal Motors Pakistan, showcasing their automotive brand, services, and company profile. Built with Next.js and deployed on Azure for enterprise-grade performance.",
+        tech: ["Next.js", "React", "Tailwind CSS", "Azure"],
+        image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop",
+        liveUrl: "https://www.universalmotorspakistan.com/",
+        githubUrl: "#",
+        category: "Corporate",
+        date: "2026",
+        featured: true
+    },
+    {
+        title: "Universal Motors ERP System",
+        description: "A full-scale Enterprise Resource Planning (ERP) system built for Universal Motors. Managing business operations, inventory, and workflows using .NET Core, Next.js, and Azure SQL.",
+        tech: ["Next.js", ".NET Core", "Azure SQL", "Azure", "Tailwind CSS"],
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+        liveUrl: "http://erpuml.com/",
+        githubUrl: "#",
+        category: "Enterprise",
+        date: "2026",
+        featured: true
+    },
     {
         title: "Universal Motors HRMS",
         description: "Enterprise HR Management System with employee management, role-based access, real-time dashboards, and secure authentication. Built with React, TypeScript, .NET Core Web API, and SQL Server, deployed on Azure.",
@@ -246,6 +268,16 @@ const featuredProjects = [
         featured: true
     },
     {
+        title: "DGL Beforward - Vehicle Import Platform",
+        description: "Vehicle import and trading website with online presence and customer engagement features. Modern platform for international vehicle trading and import management.",
+        tech: ["React", "Next.js", "Node.js", "MongoDB", "Azure"],
+        image: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&h=400&fit=crop",
+        liveUrl: "https://www.dglbeforward.com",
+        githubUrl: "https://github.com/Muhammad-Danish-011/DGL-Beforward",
+        category: "E-Commerce",
+        date: "2024"
+    },
+    {
         title: "Agha Khan Board Affiliation School Portal",
         description: "School affiliation management system with data dashboards using React/Next.js and ASP.NET Core APIs. Streamlined affiliation processes and data visualization.",
         tech: ["React", "Next.js", "ASP.NET Core", "SQL Server", "REST APIs"],
@@ -276,17 +308,7 @@ const featuredProjects = [
         date: "2023"
     },
     {
-        title: "DGL Beforward - Vehicle Import Platform",
-        description: "Vehicle import and trading website with online presence and customer engagement features. Modern platform for international vehicle trading and import management.",
-        tech: ["React", "Next.js", "Node.js", "MongoDB", "Azure"],
-        image: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&h=400&fit=crop",
-        liveUrl: "https://www.dglbeforward.com",
-        githubUrl: "https://github.com/Muhammad-Danish-011/DGL-Beforward",
-        category: "E-Commerce",
-        date: "2024"
-    },
-    {
-        title: "Global Quality Cars",
+        title: "Global Quality Cars Website - International Car Marketplace",
         description: "Global car marketplace platform with advanced search, filtering, and listing features for international car trading and dealership management.",
         tech: ["React", "Next.js", "NestJS", "PostgreSQL", "Azure"],
         image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=400&fit=crop",
@@ -382,6 +404,12 @@ const socialprofils = {
     portfolio: "https://danish-portfolio-q3tv.onrender.com"
 };
 
+// ========= LANGUAGES ADDED HERE =========
+const languages = [
+    { name: "English", level: "Professional Working Proficiency" },
+    { name: "Urdu", level: "Native or Bilingual Proficiency" }
+];
+
 export {
     meta,
     dataabout,
@@ -394,5 +422,6 @@ export {
     logotext,
     projectCategories,
     featuredProjects,
-    achievements
+    achievements,
+    languages  // <--- Yeh export ab properly add ho chuka hai
 };

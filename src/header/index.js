@@ -8,7 +8,8 @@ import {
   FaFacebookF,
   FaGithub,
   FaLinkedinIn,
-  FaGlobe
+  FaGlobe,
+  FaFileAlt              // 👈 CV ke liye icon
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { logotext, socialprofils } from "../content_option";
@@ -66,6 +67,11 @@ const Headermain = () => {
                 <li className="menu_item">
                   <Link onClick={handleToggle} to="/about">
                     <FaUser /> About
+                  </Link>
+                </li>
+                <li className="menu_item">
+                  <Link onClick={handleToggle} to="/cv">    {/* 👈 CV Link */}
+                    <FaFileAlt /> CV
                   </Link>
                 </li>
                 <li className="menu_item">
