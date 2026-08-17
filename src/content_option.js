@@ -14,7 +14,7 @@ const introdata = {
         third: "Building production-grade, cloud-native solutions"
     },
     description: "Solution Architect at Universal Motors Ltd with 3 years of professional experience designing and overseeing enterprise-grade full-stack systems. Expert in .NET, Next.js, Azure cloud infrastructure, SQL/NoSQL databases, and end-to-end solution delivery. Led development of multiple production platforms including Dealer Portals, HRMS, Automotive Marketplaces, and the official Corporate Website & ERP system for Universal Motors Pakistan. Passionate about clean architecture, scalable design patterns, and bridging business strategy with technical execution.",
-    your_img_url: "https://raw.githubusercontent.com/Muhammad-Danish-011/Danish-Portfolio/master/src/assets/images/pic.jpg",
+    your_img_url: "/2.jpeg",
 };
 
 const dataabout = {

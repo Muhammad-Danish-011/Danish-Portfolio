@@ -9,7 +9,7 @@ import {
   FaGithub,
   FaLinkedinIn,
   FaGlobe,
-  FaFileAlt              // 👈 CV ke liye icon
+  FaFileAlt
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { logotext, socialprofils } from "../content_option";
@@ -17,6 +17,7 @@ import Themetoggle from "../components/themetoggle";
 
 const Headermain = () => {
   const [isActive, setActive] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const handleToggle = () => {
     setActive(!isActive);
@@ -27,21 +28,26 @@ const Headermain = () => {
     }
   };
 
-  // Cleanup on unmount
   useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
     return () => {
+      window.removeEventListener('scroll', handleScroll);
       document.body.style.overflow = 'auto';
     };
   }, []);
 
   return (
     <>
-      <header className="site__header">
-        <div className="d-flex align-items-center justify-content-between">
+      <header className={`site__header ${scrolled ? 'header__scrolled' : ''}`}>
+        <div className="header__container">
           <Link className="nav_ac" to="/">
-            {logotext}
+            <span className="logo__text">{logotext}</span>
           </Link>
-          <div className="d-flex align-items-center">
+          
+          <div className="header__right">
             <Themetoggle />
             <button className="menu__button" onClick={handleToggle}>
               {isActive ? <VscClose /> : <VscGrabber />}
@@ -49,170 +55,182 @@ const Headermain = () => {
           </div>
         </div>
 
+        {/* Full Screen Menu */}
         <div className={`site__navigation ${isActive ? "menu__opend" : ""}`}>
           <div className="bg__menu"></div>
           <div className="menu__wrapper">
             <div className="menu__container">
               <ul className="the_menu">
                 <li className="menu_item">
-                  <Link onClick={handleToggle} to="/">
-                    <FaHome /> Home
+                  <Link onClick={handleToggle} to="/" className="menu__link">
+                    <span className="menu__icon"><FaHome /></span>
+                    <span className="menu__text">Home</span>
                   </Link>
                 </li>
                 <li className="menu_item">
-                  <Link onClick={handleToggle} to="/portfolio">
-                    <FaFolderOpen /> Portfolio
+                  <Link onClick={handleToggle} to="/portfolio" className="menu__link">
+                    <span className="menu__icon"><FaFolderOpen /></span>
+                    <span className="menu__text">Portfolio</span>
                   </Link>
                 </li>
                 <li className="menu_item">
-                  <Link onClick={handleToggle} to="/about">
-                    <FaUser /> About
+                  <Link onClick={handleToggle} to="/about" className="menu__link">
+                    <span className="menu__icon"><FaUser /></span>
+                    <span className="menu__text">About</span>
                   </Link>
                 </li>
                 <li className="menu_item">
-                  <Link onClick={handleToggle} to="/cv">    {/* 👈 CV Link */}
-                    <FaFileAlt /> CV
+                  <Link onClick={handleToggle} to="/cv" className="menu__link">
+                    <span className="menu__icon"><FaFileAlt /></span>
+                    <span className="menu__text">Resume</span>
                   </Link>
                 </li>
                 <li className="menu_item">
-                  <Link onClick={handleToggle} to="/contact">
-                    <FaEnvelope /> Contact
+                  <Link onClick={handleToggle} to="/contact" className="menu__link">
+                    <span className="menu__icon"><FaEnvelope /></span>
+                    <span className="menu__text">Contact</span>
                   </Link>
                 </li>
               </ul>
             </div>
           </div>
           <div className="menu_footer">
-            <a href={socialprofils.facebook} target="_blank" rel="noopener noreferrer">
-              <FaFacebookF />
-            </a>
-            <a href={socialprofils.github} target="_blank" rel="noopener noreferrer">
-              <FaGithub />
-            </a>
-            <a href={socialprofils.linkedin} target="_blank" rel="noopener noreferrer">
-              <FaLinkedinIn />
-            </a>
-            <a href={socialprofils.portfolio} target="_blank" rel="noopener noreferrer">
-              <FaGlobe />
-            </a>
+            <div className="menu__social">
+              <a href={socialprofils.facebook} target="_blank" rel="noopener noreferrer" className="social__link">
+                <FaFacebookF />
+              </a>
+              <a href={socialprofils.github} target="_blank" rel="noopener noreferrer" className="social__link">
+                <FaGithub />
+              </a>
+              <a href={socialprofils.linkedin} target="_blank" rel="noopener noreferrer" className="social__link">
+                <FaLinkedinIn />
+              </a>
+              <a href={socialprofils.portfolio} target="_blank" rel="noopener noreferrer" className="social__link">
+                <FaGlobe />
+              </a>
+            </div>
+            <div className="menu__divider"></div>
             <p className="copyright">© {logotext}</p>
           </div>
         </div>
       </header>
 
       <style>{`
+        /* ===== HEADER ===== */
         .site__header {
-          top: 10px;
-          padding-left: 10px;
-          padding-right: 10px;
           position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
           z-index: 1000;
-          width: 100%;
+          padding: 0.8rem 2rem;
           background: var(--bg-color);
+          border-bottom: 1px solid var(--border-color);
+          transition: all 0.3s ease;
         }
 
+        .header__scrolled {
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header__container {
+          max-width: 1400px;
+          margin: 0 auto;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+
+        /* ===== LOGO ===== */
+        .nav_ac {
+          display: flex;
+          align-items: center;
+          text-decoration: none;
+          padding: 5px 0;
+          position: relative;
+          z-index: 1000;
+        }
+
+        .logo__text {
+          font-size: 1.3rem;
+          font-weight: 700;
+          font-family: 'Marcellus', serif;
+          color: var(--text-color);
+          letter-spacing: 1px;
+          transition: color 0.3s ease;
+        }
+
+        .logo__text:hover {
+          color: #60a5fa;
+        }
+
+        /* ===== HEADER RIGHT ===== */
+        .header__right {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          position: relative;
+          z-index: 1000;
+        }
+
+        /* ===== MENU BUTTON ===== */
         .menu__button {
-          color: var(--text-color);
           background: transparent;
-          border: none;
+          border: 1px solid var(--border-color);
+          border-radius: 8px;
+          padding: 8px 10px;
           cursor: pointer;
-          padding: 5px;
+          transition: all 0.3s ease;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 42px;
+          min-height: 42px;
+          color: var(--text-color);
         }
 
-        .menu__button:focus,
         .menu__button:hover {
-          color: var(--text-color);
-          box-shadow: unset;
+          border-color: #60a5fa;
+          background: rgba(59, 130, 246, 0.05);
         }
 
         .menu__button svg {
-          width: 2em;
-          height: 2em;
-          fill: var(--text-color);
-          color: var(--text-color);
+          width: 1.5rem;
+          height: 1.5rem;
+          transition: all 0.3s ease;
         }
 
-        .nav_ac {
-          padding: 5px 15px;
-          margin: 0;
-          border: unset;
-          background: transparent;
-          font-size: 1.25rem;
-          font-family: Marcellus;
-          color: var(--text-color);
-          line-height: 2;
-          height: 50px;
-          font-weight: bold;
-          z-index: 1000;
-          text-decoration: none;
+        .menu__button:hover svg {
+          color: #60a5fa;
         }
 
-        .nav_ac:hover {
-          color: var(--text-color);
-        }
-
-        .br-top,
-        .br-bottom,
-        .br-right,
-        .br-left {
-          position: fixed;
-          z-index: 999999;
-          background: var(--bg-color);
-        }
-
-        .br-top {
-          top: 0;
-          height: 10px;
-          left: 0;
-          width: 100%;
-        }
-
-        .br-bottom {
-          bottom: 0;
-          left: 0;
-          height: 10px;
-          width: 100%;
-        }
-
-        .br-right {
-          width: 10px;
-          right: 0;
-          top: 0;
-          height: 100%;
-        }
-
-        .br-left {
-          width: 10px;
-          left: 0;
-          top: 0;
-          height: 100%;
-        }
-
+        /* ===== FULL SCREEN NAVIGATION ===== */
         .site__navigation {
-          height: 100%;
-          left: 0;
-          overflow: hidden;
           position: fixed;
           top: 0;
+          left: 0;
           width: 100%;
+          height: 100vh;
+          z-index: 9999;
           visibility: hidden;
-          z-index: 999;
+          pointer-events: none;
+          overflow: hidden;
         }
 
         .menu__opend {
           visibility: visible !important;
+          pointer-events: all !important;
         }
 
         .bg__menu {
           position: absolute;
-          left: 0px;
-          top: 0px;
+          top: 0;
+          left: 0;
           width: 100%;
           height: 100%;
-          background-color: var(--bg-color);
-          will-change: transform;
+          background: var(--bg-color);
           transform: translateY(-100%);
-          transition: .5s ease all;
+          transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
         }
 
         .menu__opend .bg__menu {
@@ -223,133 +241,207 @@ const Headermain = () => {
           position: relative;
           width: 100%;
           height: 100%;
-          overflow-y: auto;
-          overflow-x: hidden;
-          padding: 80px 0 100px 0;
-        }
-
-        .menu__container {
           display: flex;
           align-items: center;
           justify-content: center;
-          min-height: 100%;
-          padding: 2rem;
+          padding: 80px 0 120px 0;
+          overflow-y: auto;
+        }
+
+        .menu__container {
+          width: 100%;
+          max-width: 600px;
+          padding: 0 2rem;
         }
 
         .the_menu {
+          list-style: none;
           padding: 0;
           margin: 0;
-          list-style: none;
           text-align: center;
           opacity: 0;
-          transition: opacity 0.5s ease;
+          transform: translateY(30px);
+          transition: all 0.5s ease 0.1s;
         }
 
         .menu__opend .the_menu {
           opacity: 1;
+          transform: translateY(0);
         }
 
-        .the_menu .menu_item {
-          margin: 15px 0;
+        .menu_item {
+          margin: 10px 0;
+          opacity: 0;
+          transform: translateX(-20px);
+          transition: all 0.4s ease;
         }
 
-        .the_menu .menu_item > a {
-          color: var(--text-color);
-          line-height: 1;
-          font-size: 2.5rem;
+        .menu__opend .menu_item {
+          opacity: 1;
+          transform: translateX(0);
+        }
+
+        .menu__opend .menu_item:nth-child(1) { transition-delay: 0.05s; }
+        .menu__opend .menu_item:nth-child(2) { transition-delay: 0.1s; }
+        .menu__opend .menu_item:nth-child(3) { transition-delay: 0.15s; }
+        .menu__opend .menu_item:nth-child(4) { transition-delay: 0.2s; }
+        .menu__opend .menu_item:nth-child(5) { transition-delay: 0.25s; }
+
+        .menu__link {
           display: inline-flex;
           align-items: center;
-          gap: 15px;
-          position: relative;
-          transition: all 250ms cubic-bezier(0, 0, 0.58, 1) 0s;
-          padding: 8px 20px;
+          gap: 16px;
+          padding: 12px 24px;
+          color: var(--text-color);
           text-decoration: none;
-          font-family: Marcellus;
+          font-size: 2rem;
+          font-weight: 500;
+          font-family: 'Marcellus', serif;
           border-radius: 12px;
+          transition: all 0.3s ease;
+          position: relative;
         }
 
-        .the_menu .menu_item > a:hover {
+        .menu__link:hover {
           color: #60a5fa;
           background: rgba(59, 130, 246, 0.05);
-          transform: translateX(10px);
+          transform: translateX(8px);
         }
 
-        .the_menu .menu_item > a svg {
-          font-size: 1.8rem;
+        .menu__link .menu__icon {
+          font-size: 1.4rem;
           color: #60a5fa;
+          opacity: 0.7;
+          transition: all 0.3s ease;
         }
 
-        @media (max-width: 768px) {
-          .the_menu .menu_item > a {
-            font-size: 1.8rem;
-          }
-          .the_menu .menu_item > a svg {
-            font-size: 1.4rem;
-          }
+        .menu__link:hover .menu__icon {
+          opacity: 1;
+          transform: scale(1.1);
         }
 
+        /* ===== MENU FOOTER ===== */
         .menu_footer {
           position: absolute;
           bottom: 0;
           left: 0;
           right: 0;
-          padding: 20px;
-          font-family: Marcellus;
-          font-size: 14px;
+          padding: 20px 2rem;
           background: var(--bg-color);
+          border-top: 1px solid var(--border-color);
           text-align: center;
-          border-top: 1px solid rgba(255,255,255,0.06);
           opacity: 0;
-          transition: opacity 0.5s ease;
+          transform: translateY(20px);
+          transition: all 0.5s ease 0.2s;
         }
 
         .menu__opend .menu_footer {
           opacity: 1;
+          transform: translateY(0);
         }
 
-        .menu_footer a {
+        .menu__social {
+          display: flex;
+          justify-content: center;
+          gap: 12px;
+          margin-bottom: 10px;
+        }
+
+        .social__link {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 40px;
+          height: 40px;
+          border-radius: 10px;
+          background: var(--bg-color);
+          border: 1px solid var(--border-color);
           color: var(--text-color);
-          margin: 0 10px;
-          text-decoration: none;
-          display: inline-block;
+          font-size: 1rem;
           transition: all 0.3s ease;
+          text-decoration: none;
         }
 
-        .menu_footer a:hover {
+        .social__link:hover {
+          background: rgba(59, 130, 246, 0.05);
+          border-color: #60a5fa;
           color: #60a5fa;
           transform: translateY(-3px);
         }
 
-        .copyright {
-          margin-top: 10px;
-          opacity: 0.4;
-          font-size: 0.8rem;
+        .menu__divider {
+          width: 40px;
+          height: 1px;
+          margin: 10px auto;
+          background: var(--border-color);
         }
 
-        /* Mobile */
-        @media (max-width: 576px) {
+        .copyright {
+          color: var(--text-color);
+          opacity: 0.4;
+          font-size: 0.8rem;
+          margin: 0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
           .site__header {
-            top: 5px;
-            padding: 0.5rem 0.5rem;
+            padding: 0.5rem 1rem;
           }
-          .nav_ac {
-            font-size: 1rem;
-            height: 40px;
-            padding: 5px 10px;
+          .logo__text {
+            font-size: 1.1rem;
+          }
+          .menu__link {
+            font-size: 1.6rem;
+            padding: 10px 20px;
+          }
+          .menu__link .menu__icon {
+            font-size: 1.2rem;
+          }
+          .menu__button {
+            min-width: 38px;
+            min-height: 38px;
           }
           .menu__button svg {
-            width: 1.5em;
-            height: 1.5em;
+            width: 1.3rem;
+            height: 1.3rem;
           }
           .menu__wrapper {
-            padding: 60px 0 80px 0;
+            padding: 60px 0 100px 0;
           }
-          .the_menu .menu_item > a {
-            font-size: 1.5rem;
-            padding: 6px 15px;
+        }
+
+        @media (max-width: 576px) {
+          .site__header {
+            padding: 0.4rem 0.8rem;
           }
-          .the_menu .menu_item > a svg {
-            font-size: 1.2rem;
+          .logo__text {
+            font-size: 0.95rem;
+          }
+          .menu__link {
+            font-size: 1.3rem;
+            padding: 8px 16px;
+            gap: 12px;
+          }
+          .menu__link .menu__icon {
+            font-size: 1rem;
+          }
+          .menu__button {
+            min-width: 34px;
+            min-height: 34px;
+            padding: 6px 8px;
+          }
+          .menu__button svg {
+            width: 1.1rem;
+            height: 1.1rem;
+          }
+          .menu__wrapper {
+            padding: 50px 0 80px 0;
+          }
+          .social__link {
+            width: 36px;
+            height: 36px;
+            font-size: 0.85rem;
           }
         }
       `}</style>

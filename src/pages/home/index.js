@@ -1,10 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import Typewriter from "typewriter-effect";
 import { introdata, meta } from "../../content_option";
 import { Link } from "react-router-dom";
 
 export const Home = () => {
+  const [imageLoaded, setImageLoaded] = useState(false);
+
   return (
     <HelmetProvider>
       <section id="home" className="home-section">
@@ -48,7 +50,6 @@ export const Home = () => {
                 </Link>
               </div>
 
-              {/* Tech Stack Tags */}
               <div className="home-tech-stack">
                 <span className="tech-label">Tech Stack:</span>
                 <div className="tech-tags">
@@ -63,17 +64,30 @@ export const Home = () => {
             </div>
           </div>
 
-          {/* Right Image */}
+          {/* Right Image - BIGGER & BETTER */}
           <div className="home-image">
             <div className="image-wrapper">
+              {!imageLoaded && (
+                <div className="image-loader">
+                  <div className="loader-spinner"></div>
+                </div>
+              )}
               <img 
                 src={introdata.your_img_url} 
                 alt="Muhammad Danish" 
                 className="profile-image"
+                style={{ display: imageLoaded ? 'block' : 'none' }}
+                onLoad={() => setImageLoaded(true)}
+                onError={(e) => {
+                  setImageLoaded(true);
+                  e.target.onerror = null;
+                  e.target.src = "https://ui-avatars.com/api/?name=Muhammad+Danish&size=500&background=1a1a2e&color=ffffff&bold=true&font-size=0.5";
+                }}
               />
               <div className="image-glow"></div>
+              <div className="image-ring"></div>
               <div className="image-badge">
-                <span>Solution Architect</span>
+                <span> Solution Architect</span>
               </div>
             </div>
           </div>
@@ -115,11 +129,11 @@ export const Home = () => {
         .home-section::before {
           content: '';
           position: absolute;
-          width: 600px;
-          height: 600px;
-          background: radial-gradient(circle, rgba(59, 130, 246, 0.05), transparent 70%);
-          top: -200px;
-          right: -200px;
+          width: 700px;
+          height: 700px;
+          background: radial-gradient(circle, rgba(59, 130, 246, 0.08), transparent 70%);
+          top: -250px;
+          right: -250px;
           border-radius: 50%;
           pointer-events: none;
         }
@@ -127,11 +141,11 @@ export const Home = () => {
         .home-section::after {
           content: '';
           position: absolute;
-          width: 400px;
-          height: 400px;
-          background: radial-gradient(circle, rgba(139, 92, 246, 0.05), transparent 70%);
-          bottom: -100px;
-          left: -100px;
+          width: 500px;
+          height: 500px;
+          background: radial-gradient(circle, rgba(139, 92, 246, 0.08), transparent 70%);
+          bottom: -150px;
+          left: -150px;
           border-radius: 50%;
           pointer-events: none;
         }
@@ -139,7 +153,7 @@ export const Home = () => {
         .home-container {
           display: flex;
           align-items: center;
-          gap: 4rem;
+          gap: 5rem;
           max-width: 1400px;
           margin: 0 auto;
           width: 100%;
@@ -160,16 +174,17 @@ export const Home = () => {
           display: inline-block;
           background: rgba(59, 130, 246, 0.1);
           color: #60a5fa;
-          padding: 0.3rem 1rem;
+          padding: 0.4rem 1.2rem;
           border-radius: 20px;
-          font-size: 0.875rem;
+          font-size: 0.9rem;
           font-weight: 500;
-          margin-bottom: 1rem;
+          margin-bottom: 1.2rem;
           border: 1px solid rgba(59, 130, 246, 0.2);
+          animation: fadeIn 0.8s ease;
         }
 
         .home-title {
-          font-size: 1.8rem;
+          font-size: 2rem;
           font-weight: 500;
           color: var(--text-color);
           opacity: 0.8;
@@ -177,11 +192,10 @@ export const Home = () => {
         }
 
         .home-typewriter {
-          font-size: 2.8rem;
+          font-size: 3rem;
           font-weight: 700;
-          color: var(--text-color);
-          min-height: 4rem;
-          margin-bottom: 1rem;
+          min-height: 4.5rem;
+          margin-bottom: 1.2rem;
           background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
@@ -206,8 +220,8 @@ export const Home = () => {
         }
 
         .btn-primary, .btn-secondary {
-          padding: 0.75rem 2rem;
-          border-radius: 8px;
+          padding: 0.8rem 2.2rem;
+          border-radius: 10px;
           font-size: 1rem;
           font-weight: 600;
           text-decoration: none;
@@ -222,23 +236,24 @@ export const Home = () => {
           background: linear-gradient(135deg, #3b82f6, #8b5cf6);
           color: #fff;
           border: none;
+          box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
         }
 
         .btn-primary:hover {
           transform: translateY(-3px);
-          box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+          box-shadow: 0 8px 30px rgba(59, 130, 246, 0.5);
         }
 
         .btn-secondary {
           background: var(--bg-color);
           color: var(--text-color);
-          border: 1px solid var(--text-color);
-          border-color: rgba(255,255,255,0.1);
+          border: 1px solid rgba(255,255,255,0.1);
         }
 
         .btn-secondary:hover {
           background: rgba(255,255,255,0.05);
           transform: translateY(-3px);
+          border-color: rgba(59, 130, 246, 0.3);
         }
 
         /* Tech Stack */
@@ -259,15 +274,16 @@ export const Home = () => {
         .tech-tags {
           display: flex;
           flex-wrap: wrap;
-          gap: 0.5rem;
+          gap: 0.6rem;
         }
 
         .tech-tag {
           background: rgba(59, 130, 246, 0.08);
           color: #60a5fa;
-          padding: 0.25rem 0.75rem;
+          padding: 0.3rem 0.9rem;
           border-radius: 12px;
-          font-size: 0.75rem;
+          font-size: 0.8rem;
+          font-weight: 500;
           border: 1px solid rgba(59, 130, 246, 0.15);
           transition: all 0.3s ease;
         }
@@ -275,11 +291,12 @@ export const Home = () => {
         .tech-tag:hover {
           background: rgba(59, 130, 246, 0.15);
           transform: translateY(-2px);
+          box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
         }
 
-        /* Right Image */
+        /* Right Image - BIGGER */
         .home-image {
-          flex: 0 0 400px;
+          flex: 0 0 480px;
           display: flex;
           justify-content: center;
           align-items: center;
@@ -287,8 +304,31 @@ export const Home = () => {
 
         .image-wrapper {
           position: relative;
-          width: 380px;
-          height: 380px;
+          width: 440px;
+          height: 440px;
+        }
+
+        /* Loader */
+        .image-loader {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 3;
+        }
+
+        .loader-spinner {
+          width: 50px;
+          height: 50px;
+          border: 3px solid rgba(255,255,255,0.1);
+          border-top: 3px solid #3b82f6;
+          border-radius: 50%;
+          animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
         }
 
         .profile-image {
@@ -296,24 +336,26 @@ export const Home = () => {
           height: 100%;
           object-fit: cover;
           border-radius: 50%;
-          border: 3px solid var(--text-color);
-          border-color: rgba(255,255,255,0.1);
+          border: 4px solid rgba(255,255,255,0.1);
           position: relative;
           z-index: 2;
           transition: all 0.5s ease;
+          box-shadow: 0 20px 60px rgba(0,0,0,0.3);
         }
 
         .profile-image:hover {
-          transform: scale(1.02);
+          transform: scale(1.03);
           border-color: rgba(59, 130, 246, 0.5);
+          box-shadow: 0 30px 80px rgba(59, 130, 246, 0.2);
         }
 
+        /* Glow Effect */
         .image-glow {
           position: absolute;
           width: 100%;
           height: 100%;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(59, 130, 246, 0.15), transparent 70%);
+          background: radial-gradient(circle, rgba(59, 130, 246, 0.2), transparent 70%);
           top: 0;
           left: 0;
           z-index: 1;
@@ -323,35 +365,55 @@ export const Home = () => {
         @keyframes pulseGlow {
           0%, 100% {
             transform: scale(1);
-            opacity: 0.5;
+            opacity: 0.6;
           }
           50% {
-            transform: scale(1.05);
+            transform: scale(1.08);
             opacity: 1;
           }
         }
 
+        /* Rotating Ring */
+        .image-ring {
+          position: absolute;
+          width: 105%;
+          height: 105%;
+          border-radius: 50%;
+          top: -2.5%;
+          left: -2.5%;
+          border: 2px dashed rgba(59, 130, 246, 0.2);
+          z-index: 0;
+          animation: spinRing 20s linear infinite;
+        }
+
+        @keyframes spinRing {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+
+        /* Badge */
         .image-badge {
           position: absolute;
-          bottom: 20px;
-          right: -10px;
+          bottom: 30px;
+          right: -15px;
           background: linear-gradient(135deg, #3b82f6, #8b5cf6);
           color: #fff;
-          padding: 0.5rem 1rem;
-          border-radius: 20px;
-          font-size: 0.75rem;
+          padding: 0.6rem 1.2rem;
+          border-radius: 25px;
+          font-size: 0.8rem;
           font-weight: 600;
           z-index: 3;
-          box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+          box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
           animation: bounceBadge 2s ease-in-out infinite;
+          white-space: nowrap;
         }
 
         @keyframes bounceBadge {
           0%, 100% {
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
           }
           50% {
-            transform: translateY(-5px);
+            transform: translateY(-8px) scale(1.02);
           }
         }
 
@@ -372,20 +434,20 @@ export const Home = () => {
           padding: 1.5rem;
           border-radius: 12px;
           text-align: center;
-          border: 1px solid var(--text-color);
-          border-color: rgba(255,255,255,0.06);
+          border: 1px solid rgba(255,255,255,0.06);
           transition: all 0.3s ease;
+          backdrop-filter: blur(10px);
         }
 
         .stat-card:hover {
-          transform: translateY(-5px);
+          transform: translateY(-8px);
           border-color: rgba(59, 130, 246, 0.3);
-          box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+          box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
 
         .stat-number {
           display: block;
-          font-size: 2rem;
+          font-size: 2.2rem;
           font-weight: 700;
           background: linear-gradient(135deg, #60a5fa, #a78bfa);
           -webkit-background-clip: text;
@@ -400,14 +462,23 @@ export const Home = () => {
           font-size: 0.875rem;
         }
 
+        /* Animations */
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
         /* Responsive */
         @media (max-width: 1200px) {
+          .home-container {
+            gap: 3rem;
+          }
           .home-image {
-            flex: 0 0 320px;
+            flex: 0 0 380px;
           }
           .image-wrapper {
-            width: 320px;
-            height: 320px;
+            width: 360px;
+            height: 360px;
           }
         }
 
@@ -415,7 +486,7 @@ export const Home = () => {
           .home-container {
             flex-direction: column-reverse;
             text-align: center;
-            gap: 2rem;
+            gap: 2.5rem;
           }
 
           .home-text {
@@ -437,11 +508,11 @@ export const Home = () => {
           }
 
           .home-image {
-            flex: 0 0 280px;
+            flex: 0 0 320px;
           }
           .image-wrapper {
-            width: 280px;
-            height: 280px;
+            width: 300px;
+            height: 300px;
           }
 
           .floating-stats {
@@ -449,7 +520,7 @@ export const Home = () => {
           }
 
           .home-typewriter {
-            font-size: 2.2rem;
+            font-size: 2.4rem;
           }
         }
 
@@ -468,17 +539,17 @@ export const Home = () => {
           }
 
           .home-image {
-            flex: 0 0 200px;
+            flex: 0 0 240px;
           }
           .image-wrapper {
-            width: 200px;
-            height: 200px;
+            width: 220px;
+            height: 220px;
           }
 
           .image-badge {
             font-size: 0.65rem;
-            padding: 0.3rem 0.75rem;
-            bottom: 10px;
+            padding: 0.3rem 0.8rem;
+            bottom: 15px;
             right: -5px;
           }
 
