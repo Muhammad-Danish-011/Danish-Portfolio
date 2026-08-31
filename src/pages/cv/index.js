@@ -926,7 +926,8 @@ const downloadPDF = () => {
                   PROJECTS
                 </h3>
                 <div className="projects-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "15px" }}>
-                  {featuredProjects.slice(0, 12).map((proj, i) => (
+                  {/* ✅ FIXED: Now showing ALL projects */}
+                  {featuredProjects.map((proj, i) => (
                     <div key={i}>
                       <strong style={{ fontSize: "0.85rem", display: "block" }}>{proj.title}</strong>
                       <p style={{ margin: "2px 0 0 0", fontSize: "0.75rem", color: "#666", lineHeight: "1.4" }}>

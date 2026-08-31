@@ -168,6 +168,11 @@ const skills = [{
     name: "Celery / Redis / Background Jobs",
     value: 82,
     category: "Backend"
+},
+{
+    name: "Enterprise Asset Management",
+    value: 85,
+    category: "Enterprise"
 }
 ];
 
@@ -231,7 +236,7 @@ const projectCategories = [
     "Automation"
 ];
 
-// Featured projects data (COMPLETE LIST - NOTHING SKIPPED)
+// Featured projects data
 const featuredProjects = [
     {
         title: "Universal Motors Pakistan (Official)",
@@ -348,7 +353,6 @@ const featuredProjects = [
         category: "Applications",
         date: "2023-2024"
     },
-    // ========= NEW: WEB SCRAPER PROJECT ADDED =========
     {
         title: "Web Scraper & Automation Application",
         description: "Production-ready web scraping and automation platform built with Python, Flask, Playwright, and BeautifulSoup. Features browser automation, data extraction pipelines, background job processing with Celery & Redis, and RESTful APIs for triggering scraping tasks. Deployed live on Render.",
@@ -361,14 +365,15 @@ const featuredProjects = [
         featured: true
     },
     {
-        title: "Mayassar - FYP Platform",
-        description: "Final Year Project - Development platform with real-time chat functionality using MERN stack and Socket.IO. Collaborative platform for developers.",
-        tech: ["MongoDB", "Express.js", "React", "Node.js", "Socket.IO"],
-        image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=400&fit=crop",
-        liveUrl: "#",
-        githubUrl: "https://github.com/Muhammad-Danish-011/Mayassar",
-        category: "Academic",
-        date: "2022"
+        title: "Office Matrix - Enterprise Asset Management Portal",
+        description: "Comprehensive all-in-one operations suite for managing inventory, office assets, and cross-branch provisioning. Features multi-office asset tracking, automated stock alerts, procurement workflows, and real-time operational analytics.",
+        tech: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+        image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop",
+        liveUrl: "https://office-managment-jade.vercel.app/",
+        githubUrl: "#",
+        category: "Enterprise",
+        date: "2025",
+        featured: true
     },
     {
         title: "Peace of Mind - Web Application",
@@ -381,6 +386,11 @@ const featuredProjects = [
         date: "2022"
     }
 ];
+
+// ========= CV PROJECTS (Excludes Office Matrix) =========
+const cvProjects = featuredProjects.filter(project => 
+  project.title !== "Office Matrix - Enterprise Asset Management Portal"
+);
 
 // Achievements
 const achievements = [
@@ -437,7 +447,6 @@ const socialprofils = {
     portfolio: "https://danish-portfolio-q3tv.onrender.com"
 };
 
-// ========= LANGUAGES ADDED HERE =========
 const languages = [
     { name: "English", level: "Professional Working Proficiency" },
     { name: "Urdu", level: "Native or Bilingual Proficiency" }
@@ -455,13 +464,7 @@ export {
     logotext,
     projectCategories,
     featuredProjects,
+    cvProjects,
     achievements,
     languages
 };
-
-
-
-
-
-
-
