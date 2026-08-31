@@ -1,32 +1,32 @@
 const logotext = "MUHAMMAD DANISH";
 
 const meta = {
-    title: "Muhammad Danish - Solution Architect | Azure • .NET • Next.js",
-    description: "Enterprise Solution Architect & Full-Stack Systems Expert with 3+ years experience in .NET, Next.js, Azure, and scalable enterprise solutions. Building production-grade cloud-native applications.",
-    keywords: "Solution Architect, Full Stack Developer, .NET, Next.js, Azure, Cloud Architecture, Enterprise Solutions, Software Engineer, Pakistan"
+    title: "Muhammad Danish - Solution Architect | Azure • .NET • Next.js • Python",
+    description: "Enterprise Solution Architect & Full-Stack Systems Expert with 3+ years experience in .NET, Next.js, Python, Azure, and scalable enterprise solutions. Building production-grade cloud-native applications and automation systems.",
+    keywords: "Solution Architect, Full Stack Developer, .NET, Next.js, Python, Azure, Cloud Architecture, Web Scraping, Automation, Enterprise Solutions, Software Engineer, Pakistan"
 };
 
 const introdata = {
     title: "I'm Muhammad Danish",
     animated: {
         first: "SOLUTION ARCHITECT with 3+ years of experience",
-        second: "Expert in .NET, Next.js, Azure & Enterprise Architecture", 
-        third: "Building production-grade, cloud-native solutions"
+        second: "Expert in .NET, Next.js, Python, Azure & Enterprise Architecture", 
+        third: "Building production-grade, cloud-native solutions & automation systems"
     },
-    description: "Solution Architect at Universal Motors Ltd with 3 years of professional experience designing and overseeing enterprise-grade full-stack systems. Expert in .NET, Next.js, Azure cloud infrastructure, SQL/NoSQL databases, and end-to-end solution delivery. Led development of multiple production platforms including Dealer Portals, HRMS, Automotive Marketplaces, and the official Corporate Website & ERP system for Universal Motors Pakistan. Passionate about clean architecture, scalable design patterns, and bridging business strategy with technical execution.",
+    description: "Solution Architect at Universal Motors Ltd with 3 years of professional experience designing and overseeing enterprise-grade full-stack systems. Expert in .NET, Next.js, Python, Azure cloud infrastructure, SQL/NoSQL databases, and end-to-end solution delivery. Led development of multiple production platforms including Dealer Portals, HRMS, Automotive Marketplaces, and the official Corporate Website & ERP system for Universal Motors Pakistan. Also built production-ready web scraping and automation systems using Python, Flask, Playwright, and BeautifulSoup. Passionate about clean architecture, scalable design patterns, and bridging business strategy with technical execution.",
     your_img_url: "/2.jpeg",
 };
 
 const dataabout = {
     title: "Solution Architect & Full Stack Engineer",
-    aboutme: "I am a Solution Architect with 3+ years of hands-on experience in designing, developing, and deploying enterprise-scale web applications. Currently leading architectural decisions at Universal Motors Ltd, I specialize in building secure, scalable, and high-performance systems using .NET, Next.js, and Microsoft Azure.\n\nMy expertise spans the full development lifecycle — from system architecture and cloud infrastructure design to implementation, testing, and production deployment. I've successfully delivered multiple enterprise platforms including dealer portals, HR management systems, automotive marketplaces, the official Universal Motors Pakistan website, and a full-scale ERP system deployed on Azure.\n\nWith a strong foundation in both SQL (PostgreSQL, SQL Server, MySQL) and NoSQL databases, combined with Azure cloud services, I focus on creating maintainable, cost-optimized solutions that align with business goals. I'm equally comfortable leading teams, mentoring developers, and making strategic technical decisions that drive organizational growth.\n\nMy technical toolkit includes .NET Core, Next.js, React, TypeScript, Spring Boot, Node.js, and modern cloud platforms like Azure, AWS, and GCP. I have a proven track record of delivering high-quality solutions in e-commerce, automotive, and enterprise domains.\n\nKey achievements include leading the development of Universal Motors Dealer Portal serving 5000+ vehicles, implementing HRMS for 50K+ users, architecting Global Quality Cars Portal with full Azure deployment, and managing cross-functional teams of 5+ developers.",
+    aboutme: "I am a Solution Architect with 3+ years of hands-on experience in designing, developing, and deploying enterprise-scale web applications. Currently leading architectural decisions at Universal Motors Ltd, I specialize in building secure, scalable, and high-performance systems using .NET, Next.js, Python, and Microsoft Azure.\n\nMy expertise spans the full development lifecycle — from system architecture and cloud infrastructure design to implementation, testing, and production deployment. I've successfully delivered multiple enterprise platforms including dealer portals, HR management systems, automotive marketplaces, the official Universal Motors Pakistan website, and a full-scale ERP system deployed on Azure.\n\nWith a strong foundation in both SQL (PostgreSQL, SQL Server, MySQL) and NoSQL databases, combined with Azure cloud services, I focus on creating maintainable, cost-optimized solutions that align with business goals. I'm equally comfortable leading teams, mentoring developers, and making strategic technical decisions that drive organizational growth.\n\nMy technical toolkit includes .NET Core, Next.js, React, TypeScript, Python (Flask, Django), Spring Boot, Node.js, and modern cloud platforms like Azure, AWS, and GCP. I have a proven track record of delivering high-quality solutions in e-commerce, automotive, and enterprise domains.\n\nKey achievements include leading the development of Universal Motors Dealer Portal serving 5000+ vehicles, implementing HRMS for 50K+ users, architecting Global Quality Cars Portal with full Azure deployment, and managing cross-functional teams of 5+ developers.",
 };
 
 const worktimeline = [{
     jobtitle: "Solutions Architect",
     where: "Universal Motors Ltd",
     date: "Apr 2026 - Present",
-    description: "Driving technical vision and architectural strategy for enterprise systems. Leading full-cycle development ownership from design patterns to cloud deployment.\n• Architected and launched the official Universal Motors Pakistan website (universalmotorspakistan.com)\n• Designed and deployed the full-scale ERP System for Universal Motors (erpuml.com) on Azure\n• Architecting scalable solutions using .NET, Next.js, and Azure\n• Managing Azure infrastructure with auto-scaling and cost optimization\n• Implementing CI/CD pipelines with GitHub Actions\n• Leading technical decision-making and system design reviews\n• Mentoring development teams on best practices and architecture patterns"
+    description: "Driving technical vision and architectural strategy for enterprise systems. Leading full-cycle development ownership from design patterns to cloud deployment.\n• Architected and launched the official Universal Motors Pakistan website (universalmotorspakistan.com)\n• Designed and deployed the full-scale ERP System for Universal Motors (erpuml.com) on Azure\n• Architecting scalable solutions using .NET, Next.js, Python, and Azure\n• Managing Azure infrastructure with auto-scaling and cost optimization\n• Implementing CI/CD pipelines with GitHub Actions\n• Leading technical decision-making and system design reviews\n• Mentoring development teams on best practices and architecture patterns"
 },
 {
     jobtitle: "Senior Web Development Manager",
@@ -63,6 +63,11 @@ const skills = [{
     name: "Next.js / React.js",
     value: 95,
     category: "Frontend"
+},
+{
+    name: "Python (Flask, Django, Playwright, BeautifulSoup)",
+    value: 90,
+    category: "Backend"
 },
 {
     name: "Microsoft Azure (App Service, SQL, Blob Storage, CDN)",
@@ -153,12 +158,22 @@ const skills = [{
     name: "Bitbucket / Jira / Confluence",
     value: 85,
     category: "Management"
+},
+{
+    name: "Web Scraping & Automation",
+    value: 85,
+    category: "Automation"
+},
+{
+    name: "Celery / Redis / Background Jobs",
+    value: 82,
+    category: "Backend"
 }
 ];
 
 const services = [{
     title: "Enterprise Solution Architecture",
-    description: "Designing and implementing scalable, secure, and maintainable enterprise architectures using .NET, Next.js, and Azure cloud services. Expert in system design patterns, microservices, and event-driven architectures for high-traffic applications. Specializing in cloud-native solutions and distributed systems.",
+    description: "Designing and implementing scalable, secure, and maintainable enterprise architectures using .NET, Next.js, Python, and Azure cloud services. Expert in system design patterns, microservices, and event-driven architectures for high-traffic applications. Specializing in cloud-native solutions and distributed systems.",
     icon: "FaBuilding"
 },
 {
@@ -168,8 +183,13 @@ const services = [{
 },
 {
     title: "Full-Stack Application Development",
-    description: "Building production-grade web applications end-to-end using Next.js (React), .NET Core, NestJS, and Spring Boot. Focus on performance optimization, responsive design, clean code, and maintainable architecture. Delivering high-quality solutions with modern tech stacks.",
+    description: "Building production-grade web applications end-to-end using Next.js (React), .NET Core, Python (Flask/Django), NestJS, and Spring Boot. Focus on performance optimization, responsive design, clean code, and maintainable architecture. Delivering high-quality solutions with modern tech stacks.",
     icon: "FaCode"
+},
+{
+    title: "Web Scraping & Automation Systems",
+    description: "Designing and building robust web scraping and automation pipelines using Python, Playwright, BeautifulSoup, and Flask. Expertise in browser automation, data extraction, background job processing with Celery/Redis, and building production-ready scraping APIs. Delivering scalable data extraction solutions for complex websites.",
+    icon: "FaRobot"
 },
 {
     title: "Database Architecture & Optimization",
@@ -207,7 +227,8 @@ const projectCategories = [
     "E-Commerce",
     "Marketplace",
     "Applications",
-    "Academic"
+    "Academic",
+    "Automation"
 ];
 
 // Featured projects data (COMPLETE LIST - NOTHING SKIPPED)
@@ -327,6 +348,18 @@ const featuredProjects = [
         category: "Applications",
         date: "2023-2024"
     },
+    // ========= NEW: WEB SCRAPER PROJECT ADDED =========
+    {
+        title: "Web Scraper & Automation Application",
+        description: "Production-ready web scraping and automation platform built with Python, Flask, Playwright, and BeautifulSoup. Features browser automation, data extraction pipelines, background job processing with Celery & Redis, and RESTful APIs for triggering scraping tasks. Deployed live on Render.",
+        tech: ["Python", "Flask", "Playwright", "BeautifulSoup", "Celery", "Redis", "Docker"],
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+        liveUrl: "https://scraper-app-ergg.onrender.com/",
+        githubUrl: "https://github.com/Muhammad-Danish-011/Web-Scraper",
+        category: "Automation",
+        date: "2024",
+        featured: true
+    },
     {
         title: "Mayassar - FYP Platform",
         description: "Final Year Project - Development platform with real-time chat functionality using MERN stack and Socket.IO. Collaborative platform for developers.",
@@ -423,5 +456,12 @@ export {
     projectCategories,
     featuredProjects,
     achievements,
-    languages  // <--- Yeh export ab properly add ho chuka hai
+    languages
 };
+
+
+
+
+
+
+

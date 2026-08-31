@@ -836,7 +836,7 @@ const downloadPDF = () => {
                     PROFILE
                   </h3>
                   <p style={{ fontSize: "0.8rem", lineHeight: "1.6", color: "#444" }}>
-                    I am an experienced web developer with 3+ years of expertise in building user-friendly and efficient web applications using React, Next.js, Java (Spring Boot), Node.js, and C# (.NET). Delivered high-quality solutions across e-commerce and enterprise systems. Skilled in JavaScript and Java, with strong knowledge of agile workflows.
+                    I am an experienced web developer with 3+ years of expertise in building user-friendly and efficient web applications using React, Next.js, Python (Flask/Django), Java (Spring Boot), Node.js, and C# (.NET). Delivered high-quality solutions across e-commerce, enterprise systems, and automation platforms. Skilled in JavaScript, Python, and Java, with strong knowledge of agile workflows.
                   </p>
                 </div>
 
@@ -926,7 +926,7 @@ const downloadPDF = () => {
                   PROJECTS
                 </h3>
                 <div className="projects-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "15px" }}>
-                  {featuredProjects.slice(0, 10).map((proj, i) => (
+                  {featuredProjects.slice(0, 12).map((proj, i) => (
                     <div key={i}>
                       <strong style={{ fontSize: "0.85rem", display: "block" }}>{proj.title}</strong>
                       <p style={{ margin: "2px 0 0 0", fontSize: "0.75rem", color: "#666", lineHeight: "1.4" }}>
