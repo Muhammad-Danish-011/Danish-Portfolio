@@ -2,9 +2,9 @@ import React, { useEffect, useState } from "react";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { Container, Row, Col } from "react-bootstrap";
 import { meta } from "../../content_option";
-import { 
-  FaFolderOpen, 
-  FaGithub, 
+import {
+  FaFolderOpen,
+  FaGithub,
   FaExternalLinkAlt,
   FaStar,
   FaCodeBranch,
@@ -15,9 +15,23 @@ import {
   FaReact,
   FaNodeJs,
   FaJava,
-  FaPython
+  FaPython,
+  FaGlobe,
+  FaBuilding,
+  FaGraduationCap,
+  FaTools,
 } from "react-icons/fa";
-import { SiNextdotjs, SiDotnet, SiTypescript, SiTailwindcss, SiPostgresql, SiMongodb, SiSpringboot, SiFlask, SiNestjs } from "react-icons/si";
+import {
+  SiNextdotjs,
+  SiDotnet,
+  SiTypescript,
+  SiTailwindcss,
+  SiPostgresql,
+  SiMongodb,
+  SiSpringboot,
+  SiFlask,
+  SiNestjs,
+} from "react-icons/si";
 
 export const Portfolio = () => {
   const [repositories, setRepositories] = useState([]);
@@ -28,208 +42,323 @@ export const Portfolio = () => {
     fetch("https://api.github.com/users/Muhammad-Danish-011/repos")
       .then((response) => response.json())
       .then((data) => {
-        // Filter out forked repositories
-        const nonForkedRepos = data.filter(repo => !repo.fork);
+        const nonForkedRepos = data.filter((repo) => !repo.fork);
         setRepositories(nonForkedRepos);
         setFilteredRepos(nonForkedRepos);
       })
-      .catch((error) => console.error('Error fetching GitHub repositories:', error));
+      .catch((error) =>
+        console.error("Error fetching GitHub repositories:", error),
+      );
   }, []);
 
-  // All Projects - Combined
+  // ==================== ALL PROJECTS ====================
   const allProjects = [
+    // ========== ENTERPRISE ==========
     {
       id: 1,
-      title: "Universal Motors HRMS",
-      description: "Enterprise HR Management System with employee management, role-based access, real-time dashboards, and secure authentication. Built with React, TypeScript, .NET Core Web API, and SQL Server, deployed on Azure.",
-      tech: ["React", "TypeScript", ".NET Core", "SQL Server", "Azure"],
-      icon: <FaServer />,
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
-      liveUrl: "https://universalhrm.com",
-      githubUrl: "https://github.com/Muhammad-Danish-011/HRMS",
-      category: "Enterprise",
-      date: "2025"
+      title: "Universal Motors Pakistan (Official)",
+      description:
+        "Official corporate website for Universal Motors Pakistan with modern design, responsive layout, and optimized user experience. Built with Next.js and deployed on Azure.",
+      tech: ["Next.js", "React", "Tailwind CSS", "Azure"],
+      icon: <FaBuilding />,
+      image:
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop",
+      liveUrl: "https://www.universalmotors.pk",
+      githubUrl:
+        "https://github.com/Muhammad-Danish-011/Universal-Motors-Pakistan",
+      category: "Corporate",
+      date: "2025",
     },
     {
       id: 2,
-      title: "Universal Motors Dealer Portal",
-      description: "Full-stack dealer management platform with multi-tier hierarchy, JWT authentication, vehicle approval workflow, and real-time inventory management. Built with Next.js, ASP.NET Core, and Azure.",
-      tech: ["Next.js", "ASP.NET Core", "JWT", "Azure SQL", "Tailwind CSS"],
-      icon: <FaCloud />,
-      image: "https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600&h=400&fit=crop",
-      liveUrl: "https://umdealersportal.com",
-      githubUrl: "https://github.com/Muhammad-Danish-011/Dealer-Portal",
+      title: "Universal Motors ERP System",
+      description:
+        "Complete enterprise ERP solution covering inventory, sales orders, money allocation, customer management, and financial reporting. Built with Next.js and .NET Core Web API on Azure SQL.",
+      tech: ["Next.js", ".NET Core", "Azure SQL", "Azure", "Tailwind CSS"],
+      icon: <FaServer />,
+      image:
+        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+      liveUrl: "https://erp.universalmotorsltd.com",
+      githubUrl: "https://github.com/Muhammad-Danish-011/UM-ERP",
       category: "Enterprise",
-      date: "2025"
+      date: "2025-2026",
     },
     {
       id: 3,
-      title: "Global Quality Cars Portal",
-      description: "Complete automotive dealer platform with vehicle inventory management, multi-image upload, sub-dealer network, real-time analytics, and smart notifications. Deployed on Azure with full CI/CD pipeline.",
-      tech: ["Next.js", "NestJS", "PostgreSQL", "Azure", "Tailwind CSS"],
-      icon: <FaDatabase />,
-      image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=400&fit=crop",
-      liveUrl: "https://www.gqcportal.com",
-      githubUrl: "https://github.com/Muhammad-Danish-011/GQC-Portal",
+      title: "Universal Motors HRMS",
+      description:
+        "Enterprise HR Management System with employee management, role-based access, real-time dashboards, attendance tracking, and secure authentication. Built with React, TypeScript, .NET Core Web API, and SQL Server.",
+      tech: ["React", "TypeScript", ".NET Core", "SQL Server", "Azure"],
+      icon: <FaServer />,
+      image:
+        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+      liveUrl: "https://universalhrm.com",
+      githubUrl: "https://github.com/Muhammad-Danish-011/HRMS",
       category: "Enterprise",
-      date: "2025"
+      date: "2025",
     },
     {
       id: 4,
-      title: "Agha Khan Board Affiliation School Portal",
-      description: "School affiliation management system with data dashboards using React/Next.js and ASP.NET Core APIs. Streamlined affiliation processes and data visualization.",
-      tech: ["React", "Next.js", "ASP.NET Core", "SQL Server", "REST APIs"],
-      icon: <FaServer />,
-      image: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&h=400&fit=crop",
-      liveUrl: "#",
-      githubUrl: "https://github.com/Muhammad-Danish-011/School-Portal",
-      category: "Education",
-      date: "2024-2025"
+      title: "Universal Motors Dealer Portal",
+      description:
+        "Full-stack dealer management platform with multi-tier hierarchy, JWT authentication, vehicle approval workflow, and real-time inventory management. Built with Next.js, ASP.NET Core, and Azure.",
+      tech: ["Next.js", "ASP.NET Core", "JWT", "Azure SQL", "Tailwind CSS"],
+      icon: <FaCloud />,
+      image:
+        "https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600&h=400&fit=crop",
+      liveUrl: "https://umdealersportal.com",
+      githubUrl: "https://github.com/Muhammad-Danish-011/Dealer-Portal",
+      category: "Enterprise",
+      date: "2025",
     },
     {
       id: 5,
-      title: "Universal Motors Corporate Website",
-      description: "Corporate website for Universal Motors Ltd with modern design, responsive layout, and seamless user experience. Built with modern web technologies and deployed on Azure.",
-      tech: ["React", "Next.js", "Tailwind CSS", "Azure"],
-      icon: <FaCloud />,
-      image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop",
-      liveUrl: "https://www.universalmotorsltd.com",
-      githubUrl: "https://github.com/Muhammad-Danish-011/Universal-Motors",
-      category: "Corporate",
-      date: "2025"
+      title: "Office Matrix - Enterprise Asset Management Portal",
+      description:
+        "Multi-branch office asset management platform with 112 REST endpoints tracking 10,000+ assets across 15+ global offices. Covers 22+ categories including computers, cubicles, ACs, CCTV, inverters, solar panels, furniture, and more. Full RBAC with real-time stock tracking.",
+      tech: [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        ".NET Core",
+        "Azure SQL",
+        "Vercel",
+      ],
+      icon: <FaBuilding />,
+      image:
+        "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600&h=400&fit=crop",
+      liveUrl: "https://office.erpuml.com",
+      githubUrl: "https://github.com/Muhammad-Danish-011/Office-Matrix",
+      category: "Enterprise",
+      date: "2025-2026",
     },
     {
       id: 6,
-      title: "XLoop Digital Services",
-      description: "Digital services platform showcasing XLoop's capabilities in web development, software solutions, and digital transformation services.",
-      tech: ["React", "Next.js", "Tailwind CSS", "Node.js"],
-      icon: <FaNodeJs />,
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
-      liveUrl: "https://www.xloopdigital.com",
-      githubUrl: "https://github.com/Muhammad-Danish-011/XLoop-Digital",
-      category: "Corporate",
-      date: "2023"
+      title: "Agha Khan Board Affiliation School Portal",
+      description:
+        "School affiliation management system with data dashboards using React/Next.js and ASP.NET Core APIs. Streamlined affiliation processes and data visualization for educational institutions.",
+      tech: ["React", "Next.js", "ASP.NET Core", "SQL Server", "REST APIs"],
+      icon: <FaGraduationCap />,
+      image:
+        "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&h=400&fit=crop",
+      liveUrl: "#",
+      githubUrl: "https://github.com/Muhammad-Danish-011/School-Portal",
+      category: "Education",
+      date: "2024-2025",
     },
+
+    // ========== CORPORATE ==========
     {
       id: 7,
-      title: "DGL Beforward - Vehicle Import Platform",
-      description: "Vehicle import and trading website with online presence and customer engagement features. Modern platform for international vehicle trading and import management.",
-      tech: ["React", "Next.js", "Node.js", "MongoDB", "Azure"],
-      icon: <FaDatabase />,
-      image: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&h=400&fit=crop",
-      liveUrl: "https://www.dglbeforward.com",
-      githubUrl: "https://github.com/Muhammad-Danish-011/DGL-Beforward",
-      category: "E-Commerce",
-      date: "2024"
+      title: "Universal Motors Corporate Website",
+      description:
+        "Corporate website for Universal Motors Ltd with modern design, responsive layout, and seamless user experience. Built with modern web technologies and deployed on Azure.",
+      tech: ["React", "Next.js", "Tailwind CSS", "Azure"],
+      icon: <FaCloud />,
+      image:
+        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop",
+      liveUrl: "https://www.universalmotorsltd.com",
+      githubUrl: "https://github.com/Muhammad-Danish-011/Universal-Motors",
+      category: "Corporate",
+      date: "2025",
     },
     {
       id: 8,
-      title: "Global Quality Cars",
-      description: "Global car marketplace platform with advanced search, filtering, and listing features for international car trading and dealership management.",
-      tech: ["React", "Next.js", "NestJS", "PostgreSQL", "Azure"],
-      icon: <FaCloud />,
-      image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=400&fit=crop",
-      liveUrl: "https://www.globalqualitycars.com",
-      githubUrl: "https://github.com/Muhammad-Danish-011/Global-Quality-Cars",
-      category: "Marketplace",
-      date: "2024"
+      title: "XLoop Digital Services",
+      description:
+        "Digital services platform showcasing XLoop's capabilities in web development, software solutions, and digital transformation services.",
+      tech: ["React", "Next.js", "Tailwind CSS", "Node.js"],
+      icon: <FaNodeJs />,
+      image:
+        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
+      liveUrl: "https://www.xloopdigital.com",
+      githubUrl: "https://github.com/Muhammad-Danish-011/XLoop-Digital",
+      category: "Corporate",
+      date: "2023",
     },
+
+    // ========== MARKETPLACE ==========
     {
       id: 9,
-      title: "Brand Guard - Brand Monitoring App",
-      description: "Brand monitoring application for tracking and analyzing brand presence across platforms. Built with React, Flask, and PostgreSQL for real-time brand monitoring.",
-      tech: ["React", "Flask", "PostgreSQL", "Python", "REST APIs"],
-      icon: <FaPython />,
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
-      liveUrl: "#",
-      githubUrl: "https://github.com/Muhammad-Danish-011/Brand-Guard",
-      category: "Applications",
-      date: "2023-2024"
+      title: "Global Quality Cars Portal",
+      description:
+        "Complete automotive dealer platform with vehicle inventory management, multi-image upload, sub-dealer network, real-time analytics, and smart notifications. Deployed on Azure with full CI/CD pipeline.",
+      tech: ["Next.js", "NestJS", "PostgreSQL", "Azure", "Tailwind CSS"],
+      icon: <FaDatabase />,
+      image:
+        "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=400&fit=crop",
+      liveUrl: "https://www.gqcportal.com",
+      githubUrl: "https://github.com/Muhammad-Danish-011/GQC-Portal",
+      category: "Enterprise",
+      date: "2025",
     },
     {
       id: 10,
-      title: "Mayassar - FYP Platform",
-      description: "Final Year Project - Development platform with real-time chat functionality using MERN stack and Socket.IO. Collaborative platform for developers.",
-      tech: ["MongoDB", "Express.js", "React", "Node.js", "Socket.IO"],
-      icon: <FaNodeJs />,
-      image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=400&fit=crop",
-      liveUrl: "#",
-      githubUrl: "https://github.com/Muhammad-Danish-011/Mayassar",
-      category: "Academic",
-      date: "2022"
+      title: "Global Quality Cars Website - International Car Marketplace",
+      description:
+        "Global car marketplace platform with advanced search, filtering, and listing features for international car trading and dealership management across multiple countries.",
+      tech: ["React", "Next.js", "NestJS", "PostgreSQL", "Azure"],
+      icon: <FaCloud />,
+      image:
+        "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=400&fit=crop",
+      liveUrl: "https://www.globalqualitycars.com",
+      githubUrl:
+        "https://github.com/Muhammad-Danish-011/Global-Quality-Cars",
+      category: "Marketplace",
+      date: "2024",
     },
     {
       id: 11,
+      title: "DGL Beforward - Vehicle Import Platform",
+      description:
+        "Vehicle import and trading website with online presence and customer engagement features. Modern platform for international vehicle trading and import management.",
+      tech: ["React", "Next.js", "Node.js", "MongoDB", "Azure"],
+      icon: <FaDatabase />,
+      image:
+        "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600&h=400&fit=crop",
+      liveUrl: "https://www.dglbeforward.com",
+      githubUrl: "https://github.com/Muhammad-Danish-011/DGL-Beforward",
+      category: "E-Commerce",
+      date: "2024",
+    },
+
+    // ========== APPLICATIONS ==========
+    {
+      id: 12,
+      title: "Brand Guard - Brand Monitoring App",
+      description:
+        "Brand monitoring application for tracking and analyzing brand presence across platforms. Built with React, Flask, and PostgreSQL for real-time brand monitoring.",
+      tech: ["React", "Flask", "PostgreSQL", "Python", "REST APIs"],
+      icon: <FaPython />,
+      image:
+        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+      liveUrl: "#",
+      githubUrl: "https://github.com/Muhammad-Danish-011/Brand-Guard",
+      category: "Applications",
+      date: "2023-2024",
+    },
+    {
+      id: 13,
+      title: "Web Scraper & Automation Application",
+      description:
+        "Advanced web scraping and automation platform with Playwright, BeautifulSoup, and Celery for distributed task processing. Containerized with Docker and uses Redis for caching and task queues.",
+      tech: [
+        "Python",
+        "Flask",
+        "Playwright",
+        "BeautifulSoup",
+        "Celery",
+        "Redis",
+        "Docker",
+      ],
+      icon: <FaTools />,
+      image:
+        "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&h=400&fit=crop",
+      liveUrl: "https://scraper.xloopdigital.com",
+      githubUrl: "https://github.com/Muhammad-Danish-011/Web-Scraper",
+      category: "Applications",
+      date: "2024",
+    },
+    {
+      id: 14,
       title: "Peace of Mind - Web Application",
-      description: "Web application built with React and Spring Boot, using PostgreSQL for data persistence. Focus on user experience and scalable architecture.",
+      description:
+        "Web application built with React and Spring Boot, using PostgreSQL for data persistence. Focus on user experience and scalable architecture.",
       tech: ["React", "Spring Boot", "PostgreSQL", "Java", "REST APIs"],
       icon: <FaJava />,
-      image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=400&fit=crop",
+      image:
+        "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=400&fit=crop",
       liveUrl: "#",
       githubUrl: "https://github.com/Muhammad-Danish-011/Peace-of-Mind",
       category: "Applications",
-      date: "2022"
-    }
-  ];
-
-  // Achievements Data with React Icons
-  const achievements = [
-    {
-      title: "Cloud Native Solution Development",
-      description: "Building scalable, cloud-native solutions for U.S. platforms using modern technologies.",
-      platform: "Emeritus",
-      date: "Feb 2023 - Jun 2023",
-      icon: <FaCloud />
+      date: "2022",
     },
     {
-      title: "Google Cloud Platform Certification",
-      description: "Understanding Google Cloud essentials for modern, cloud-based applications.",
-      platform: "Udemy",
-      date: "Oct 2023",
-      icon: <FaCloud />
+      id: 15,
+      title: "Mayassar - FYP Platform",
+      description:
+        "Final Year Project - Development platform with real-time chat functionality using MERN stack and Socket.IO. Collaborative platform for developers.",
+      tech: ["MongoDB", "Express.js", "React", "Node.js", "Socket.IO"],
+      icon: <FaNodeJs />,
+      image:
+        "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=400&fit=crop",
+      liveUrl: "#",
+      githubUrl: "https://github.com/Muhammad-Danish-011/Mayassar",
+      category: "Academic",
+      date: "2022",
+    },
+  ];
+
+  // ==================== ACHIEVEMENTS ====================
+  const achievements = [
+    {
+      title: "Promotion to Solution Architect",
+      description:
+        "Promoted to Solution Architect for driving innovation, technical excellence, and enterprise architecture.",
+      platform: "Universal Motors",
+      date: "Apr 2026",
+      icon: <FaServer />,
+    },
+    {
+      title: "Office Matrix - Enterprise Platform Launch",
+      description:
+        "Designed, built, and deployed a complete enterprise asset management platform with 112 REST endpoints, tracking 10,000+ assets across 15+ global offices.",
+      platform: "Universal Motors",
+      date: "2025-2026",
+      icon: <FaBuilding />,
     },
     {
       title: "Outstanding Performance in Web Development",
-      description: "Recognized at Universal Motors for exceptional web development contributions and production-ready system delivery.",
+      description:
+        "Recognized at Universal Motors for exceptional web development contributions and production-ready system delivery.",
       platform: "Universal Motors",
       date: "2025-2026",
-      icon: <FaStar />
+      icon: <FaStar />,
     },
     {
       title: "NEXA 2025-2026 Recognition",
-      description: "Received recognition at NEXA for performance, dedication, and continuous growth.",
+      description:
+        "Received recognition at NEXA for performance, dedication, and continuous growth.",
       platform: "NEXA",
       date: "2025-2026",
-      icon: <FaStar />
+      icon: <FaStar />,
     },
     {
-      title: "Promotion to Solution Architect",
-      description: "Promoted to Solution Architect for driving innovation, technical excellence, and enterprise architecture.",
-      platform: "Universal Motors",
-      date: "Apr 2026",
-      icon: <FaServer />
-    }
+      title: "Cloud Native Solution Development",
+      description:
+        "Building scalable, cloud-native solutions for U.S. platforms using modern technologies.",
+      platform: "Emeritus",
+      date: "Feb 2023 - Jun 2023",
+      icon: <FaCloud />,
+    },
+    {
+      title: "Google Cloud Platform Certification",
+      description:
+        "Understanding Google Cloud essentials for modern, cloud-based applications.",
+      platform: "Udemy",
+      date: "Oct 2023",
+      icon: <FaCloud />,
+    },
   ];
 
-  // Get unique categories for filter
-  const categories = ["All Projects", ...new Set(allProjects.map(p => p.category))];
+  // ==================== FILTERING ====================
+  const categories = [
+    "All Projects",
+    ...new Set(allProjects.map((p) => p.category)),
+  ];
 
-  // Filter projects by category
+  const filteredProjects =
+    activeCategory === "All Projects"
+      ? allProjects
+      : allProjects.filter((p) => p.category === activeCategory);
+
   const filterProjects = (category) => {
     setActiveCategory(category);
-    if (category === "All Projects") {
-      setFilteredRepos(repositories);
-    } else {
-      // Filter projects based on category
-      const filtered = allProjects.filter(p => p.category === category);
-      // Also filter GitHub repos by language/category
-      const repoFiltered = repositories.filter(repo => {
-        // You can add custom logic here to map GitHub repos to categories
-        return true;
-      });
-      setFilteredRepos(repoFiltered);
-    }
   };
+
+  // Stats
+  const liveProjectsCount = allProjects.filter((p) => p.liveUrl !== "#").length;
 
   return (
     <HelmetProvider>
@@ -248,8 +377,9 @@ export const Portfolio = () => {
             </h1>
             <div className="title-underline"></div>
             <p className="portfolio-subtitle">
-              Here are some of my featured projects that showcase my expertise in 
-              full-stack development, cloud architecture, and enterprise solutions.
+              A showcase of enterprise-grade projects spanning full-stack
+              development, cloud architecture, ERP systems, and production
+              deployments across Azure, Vercel, and modern web ecosystems.
             </p>
           </Col>
         </Row>
@@ -261,7 +391,7 @@ export const Portfolio = () => {
             <div className="stat-label">Total Projects</div>
           </Col>
           <Col xs="6" md="3" className="stat-item">
-            <div className="stat-number">7</div>
+            <div className="stat-number">{liveProjectsCount}</div>
             <div className="stat-label">Live Projects</div>
           </Col>
           <Col xs="6" md="3" className="stat-item">
@@ -277,9 +407,9 @@ export const Portfolio = () => {
         {/* Filter Buttons */}
         <div className="filter-buttons mb-4">
           {categories.map((cat, idx) => (
-            <button 
-              key={idx} 
-              className={`filter-btn ${activeCategory === cat ? 'active' : ''}`}
+            <button
+              key={idx}
+              className={`filter-btn ${activeCategory === cat ? "active" : ""}`}
               onClick={() => filterProjects(cat)}
             >
               {cat}
@@ -289,7 +419,7 @@ export const Portfolio = () => {
 
         {/* Projects Grid */}
         <div className="projects-grid">
-          {allProjects.map((project) => (
+          {filteredProjects.map((project) => (
             <div key={project.id} className="project-card">
               <div className="project-image">
                 <img src={project.image} alt={project.title} />
@@ -299,20 +429,34 @@ export const Portfolio = () => {
                 </div>
               </div>
               <div className="project-content">
-                <h3 className="project-title">{project.title}</h3>
+                <h3 className="project-title">
+                  {project.icon} {project.title}
+                </h3>
                 <p className="project-description">{project.description}</p>
                 <div className="project-tech">
                   {project.tech.map((tech, index) => (
-                    <span key={index} className="tech-tag">{tech}</span>
+                    <span key={index} className="tech-tag">
+                      {tech}
+                    </span>
                   ))}
                 </div>
                 <div className="project-links">
                   {project.liveUrl !== "#" && (
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-live">
-                      <FaExternalLinkAlt /> Live Demo
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-live"
+                    >
+                      <FaExternalLinkAlt /> Live
                     </a>
                   )}
-                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-github">
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-github"
+                  >
                     <FaGithub /> GitHub
                   </a>
                 </div>
@@ -335,8 +479,12 @@ export const Portfolio = () => {
                     <h4>{achievement.title}</h4>
                     <p>{achievement.description}</p>
                     <div className="achievement-meta">
-                      <span className="achievement-platform">{achievement.platform}</span>
-                      <span className="achievement-date">{achievement.date}</span>
+                      <span className="achievement-platform">
+                        {achievement.platform}
+                      </span>
+                      <span className="achievement-date">
+                        {achievement.date}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -357,11 +505,21 @@ export const Portfolio = () => {
                   <h4>{repo.name}</h4>
                   <p>{repo.description || "No description available"}</p>
                   <div className="github-stats">
-                    <span><FaStar /> {repo.stargazers_count || 0}</span>
-                    <span><FaCodeBranch /> {repo.forks_count || 0}</span>
-                    <span><FaCode /> {repo.language || "N/A"}</span>
+                    <span>
+                      <FaStar /> {repo.stargazers_count || 0}
+                    </span>
+                    <span>
+                      <FaCodeBranch /> {repo.forks_count || 0}
+                    </span>
+                    <span>
+                      <FaCode /> {repo.language || "N/A"}
+                    </span>
                   </div>
-                  <a href={repo.html_url} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={repo.html_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <FaGithub /> View Repository →
                   </a>
                 </div>
@@ -407,7 +565,7 @@ export const Portfolio = () => {
           opacity: 0.7;
           font-size: 1.1rem;
           line-height: 1.6;
-          max-width: 600px;
+          max-width: 700px;
         }
 
         .stats-row {
@@ -486,6 +644,8 @@ export const Portfolio = () => {
           border: 1px solid var(--text-color);
           border-color: rgba(255,255,255,0.06);
           transition: all 0.3s ease;
+          display: flex;
+          flex-direction: column;
         }
 
         .project-card:hover {
@@ -545,13 +705,24 @@ export const Portfolio = () => {
 
         .project-content {
           padding: 1.25rem;
+          flex: 1;
+          display: flex;
+          flex-direction: column;
         }
 
         .project-title {
           color: var(--text-color);
-          font-size: 1.2rem;
+          font-size: 1.15rem;
           font-weight: 600;
           margin-bottom: 0.5rem;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+
+        .project-title svg {
+          color: #60a5fa;
+          flex-shrink: 0;
         }
 
         .project-description {
@@ -560,6 +731,7 @@ export const Portfolio = () => {
           font-size: 0.875rem;
           line-height: 1.6;
           margin-bottom: 1rem;
+          flex: 1;
         }
 
         .project-tech {
@@ -574,13 +746,14 @@ export const Portfolio = () => {
           color: #60a5fa;
           padding: 0.25rem 0.75rem;
           border-radius: 12px;
-          font-size: 0.75rem;
+          font-size: 0.7rem;
           border: 1px solid rgba(59, 130, 246, 0.2);
         }
 
         .project-links {
           display: flex;
           gap: 0.75rem;
+          margin-top: auto;
         }
 
         .btn-live, .btn-github {
@@ -602,6 +775,7 @@ export const Portfolio = () => {
         .btn-live:hover {
           transform: scale(1.05);
           box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+          color: #fff;
         }
 
         .btn-github {
@@ -613,6 +787,7 @@ export const Portfolio = () => {
 
         .btn-github:hover {
           background: rgba(255,255,255,0.1);
+          color: var(--text-color);
         }
 
         .section-heading {
@@ -631,7 +806,6 @@ export const Portfolio = () => {
           color: #60a5fa;
         }
 
-        /* Achievements Styles */
         .achievements-grid {
           display: grid;
           grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
