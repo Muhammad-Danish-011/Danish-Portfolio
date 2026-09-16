@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import Typewriter from "typewriter-effect";
 import { introdata, meta } from "../../content_option";
@@ -93,24 +93,30 @@ export const Home = () => {
 
       <style>{`
         .home-section {
-          min-height: calc(100vh - 60px);
+          min-height: 100vh;
           display: flex;
           flex-direction: column;
           justify-content: center;
-          padding: 2rem 4rem;
+          padding: 0 4rem;              /* ✅ top/bottom 0, card se attach */
           position: relative;
           overflow: hidden;
+          /* ✅ Dark bg taake card match kare */
+          background: radial-gradient(
+            ellipse at 70% 20%,
+            rgba(30, 41, 59, 0.4) 0%,
+            transparent 60%
+          );
         }
 
-        /* Background glows */
+        /* Ambient glows */
         .home-section::before {
           content: '';
           position: absolute;
           width: 700px;
           height: 700px;
-          background: radial-gradient(circle, rgba(59, 130, 246, 0.08), transparent 70%);
+          background: radial-gradient(circle, rgba(59, 130, 246, 0.12), transparent 70%);
           top: -250px;
-          right: -250px;
+          right: -200px;
           border-radius: 50%;
           pointer-events: none;
         }
@@ -120,27 +126,32 @@ export const Home = () => {
           position: absolute;
           width: 500px;
           height: 500px;
-          background: radial-gradient(circle, rgba(139, 92, 246, 0.08), transparent 70%);
+          background: radial-gradient(circle, rgba(139, 92, 246, 0.1), transparent 70%);
           bottom: -150px;
           left: -150px;
           border-radius: 50%;
           pointer-events: none;
         }
 
+        /* ✅ MAIN FLEX — content left, card right */
         .home-container {
           display: flex;
-          align-items: center;
-          gap: 5rem;
-          max-width: 1400px;
+          align-items: flex-start;      /* ✅ top align */
+          justify-content: space-between;
+          gap: 3rem;
+          max-width: 1500px;
           margin: 0 auto;
           width: 100%;
           position: relative;
           z-index: 1;
+          padding-top: 2rem;
         }
 
         /* ==================== LEFT CONTENT ==================== */
         .home-content {
-          flex: 1;
+          flex: 1 1 55%;                 /* ✅ controlled width */
+          max-width: 720px;
+          padding-top: 2rem;
           min-width: 0;
         }
 
@@ -273,15 +284,14 @@ export const Home = () => {
 
         /* ==================== RIGHT: ID CARD ==================== */
         .home-id-card {
-          flex: 0 0 460px;
+          flex: 0 0 420px;                /* ✅ fixed width */
+          position: relative;
           display: flex;
           justify-content: center;
-          align-items: center;
-          position: relative;
-          min-height: 600px;
-          /* ✅ No background — parent theme handles it */
+          align-items: flex-start;        /* ✅ top align — lanyard top se nikle */
+          padding-top: 0;
+          margin-top: -1rem;              /* ✅ lanyard top edge se attach feel */
           background: transparent;
-          border-radius: 0;
         }
 
         /* ==================== STATS ==================== */
@@ -290,7 +300,7 @@ export const Home = () => {
           grid-template-columns: repeat(4, 1fr);
           gap: 1.5rem;
           max-width: 1000px;
-          margin: 3rem auto 0;
+          margin: 3rem auto 2rem;         /* ✅ bottom margin */
           width: 100%;
           position: relative;
           z-index: 1;
@@ -335,24 +345,39 @@ export const Home = () => {
         }
 
         /* ==================== RESPONSIVE ==================== */
-        @media (max-width: 1200px) {
+        @media (max-width: 1300px) {
           .home-container {
-            gap: 3rem;
+            gap: 2rem;
           }
           .home-id-card {
-            flex: 0 0 400px;
+            flex: 0 0 380px;
+          }
+        }
+
+        @media (max-width: 1100px) {
+          .home-id-card {
+            flex: 0 0 340px;
+          }
+          .home-typewriter {
+            font-size: 2.5rem;
           }
         }
 
         @media (max-width: 992px) {
+          .home-section {
+            padding: 0 2rem;
+          }
+
           .home-container {
             flex-direction: column-reverse;
             text-align: center;
             gap: 3rem;
+            padding-top: 4rem;
           }
 
           .home-content {
             max-width: 100%;
+            padding-top: 0;
           }
 
           .home-description {
@@ -368,8 +393,8 @@ export const Home = () => {
           .home-id-card {
             flex: 0 0 auto;
             width: 100%;
-            max-width: 420px;
-            min-height: 560px;
+            max-width: 400px;
+            margin: 0 auto -1rem auto;
           }
 
           .floating-stats {
@@ -377,13 +402,17 @@ export const Home = () => {
           }
 
           .home-typewriter {
-            font-size: 2.4rem;
+            font-size: 2.2rem;
           }
         }
 
         @media (max-width: 576px) {
           .home-section {
-            padding: 1.5rem;
+            padding: 0 1.25rem;
+          }
+
+          .home-container {
+            padding-top: 3rem;
           }
 
           .home-title {
@@ -396,13 +425,13 @@ export const Home = () => {
           }
 
           .home-id-card {
-            max-width: 340px;
-            min-height: 480px;
+            max-width: 320px;
           }
 
           .floating-stats {
             grid-template-columns: 1fr 1fr;
             gap: 0.75rem;
+            margin-top: 2rem;
           }
 
           .stat-card {

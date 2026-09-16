@@ -21,40 +21,31 @@ export default function ElasticIdCard() {
 
   const boundsRef = useRef({
     centerX: 0,
-    restY: 220,
+    restY: 260,
   });
 
-  /*
-   * Target position controlled by pointer.
-   * Spring position follows target with elastic movement.
-   */
+  /* Target position (pointer controlled) */
   const targetX = useMotionValue(0);
-  const targetY = useMotionValue(220);
+  const targetY = useMotionValue(260);
 
+  /* Spring follows target with elastic feel */
   const cardX = useSpring(targetX, {
     stiffness: 180,
-    damping: 14,
-    mass: 1.15,
+    damping: 16,
+    mass: 1.1,
   });
 
   const cardY = useSpring(targetY, {
     stiffness: 180,
-    damping: 14,
-    mass: 1.15,
+    damping: 16,
+    mass: 1.1,
   });
 
   const restX = useMotionValue(0);
-  const restY = useMotionValue(220);
+  const restY = useMotionValue(260);
 
-  const dx = useTransform(
-    [cardX, restX],
-    ([x, rx]) => x - rx
-  );
-
-  const dy = useTransform(
-    [cardY, restY],
-    ([y, ry]) => y - ry
-  );
+  const dx = useTransform([cardX, restX], ([x, rx]) => x - rx);
+  const dy = useTransform([cardY, restY], ([y, ry]) => y - ry);
 
   const rotateX = useTransform(
     dy,
@@ -74,16 +65,14 @@ export default function ElasticIdCard() {
     [-11, -4, 0, 4, 11]
   );
 
-  /*
-   * Initialize card position
-   */
+  /* Initialize card position */
   useEffect(() => {
     const updatePosition = () => {
       if (!containerRef.current) return;
 
       const rect = containerRef.current.getBoundingClientRect();
       const centerX = rect.width / 2;
-      const restYValue = 220;
+      const restYValue = 260;
 
       boundsRef.current = {
         centerX,
@@ -100,17 +89,11 @@ export default function ElasticIdCard() {
     };
 
     updatePosition();
-
     window.addEventListener("resize", updatePosition);
-
-    return () => {
-      window.removeEventListener("resize", updatePosition);
-    };
+    return () => window.removeEventListener("resize", updatePosition);
   }, [restX, restY, targetX, targetY]);
 
-  /*
-   * Elastic lanyard calculation
-   */
+  /* Lanyard path calculation */
   useAnimationFrame(() => {
     const cx = cardX.get();
     const cy = cardY.get();
@@ -118,24 +101,13 @@ export default function ElasticIdCard() {
     const ax = boundsRef.current.centerX;
     const ay = 0;
 
-    /*
-     * Card dimensions:
-     * Desktop card height = 430px
-     * Top slot is approximately 15px below card top.
-     *
-     * Card center - 215 = card top
-     * Card top + 15 = slot position
-     */
     const ropeX = cx;
-    const ropeY = cy - 200;
+    const ropeY = cy - 220;
 
     const distanceX = ropeX - ax;
     const distanceY = ropeY - ay;
 
-    const distance = Math.sqrt(
-      distanceX * distanceX + distanceY * distanceY
-    );
-
+    const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
     const horizontalStretch = Math.abs(distanceX);
 
     const sag = Math.min(
@@ -149,40 +121,19 @@ export default function ElasticIdCard() {
     const cp2x = ax + distanceX * 0.82;
     const cp2y = ay + distanceY * 0.78 + sag * 0.45;
 
-    const path = `
-      M ${ax} ${ay}
-      C ${cp1x} ${cp1y},
-        ${cp2x} ${cp2y},
-        ${ropeX} ${ropeY}
-    `;
+    setLanyardPath(
+      `M ${ax} ${ay} C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${ropeX} ${ropeY}`
+    );
 
-    setLanyardPath(path);
-    setClipPos({
-      x: ropeX,
-      y: ropeY,
-    });
+    setClipPos({ x: ropeX, y: ropeY });
   });
 
-  /*
-   * Start dragging
-   */
+  /* Pointer Down — start dragging */
   const handlePointerDown = (event) => {
-    if (
-      event.pointerType === "mouse" &&
-      event.button !== 0
-    ) {
-      return;
-    }
+    if (event.pointerType === "mouse" && event.button !== 0) return;
 
     const target = event.target;
-
-    // Do not drag card when clicking flip button
-    if (
-      target instanceof Element &&
-      target.closest("button")
-    ) {
-      return;
-    }
+    if (target instanceof Element && target.closest("button")) return;
 
     if (!containerRef.current) return;
 
@@ -196,51 +147,29 @@ export default function ElasticIdCard() {
     }
 
     grabOffset.current = {
-      x:
-        event.clientX -
-        rect.left -
-        cardX.get(),
-
-      y:
-        event.clientY -
-        rect.top -
-        cardY.get(),
+      x: event.clientX - rect.left - cardX.get(),
+      y: event.clientY - rect.top - cardY.get(),
     };
 
     document.body.style.cursor = "grabbing";
   };
 
-  /*
-   * Move card
-   */
+  /* Pointer Move — update target */
   const handlePointerMove = (event) => {
     if (!dragging.current) return;
-
-    if (event.pointerId !== pointerId.current) {
-      return;
-    }
-
+    if (event.pointerId !== pointerId.current) return;
     if (!containerRef.current) return;
 
     const rect = containerRef.current.getBoundingClientRect();
 
-    const nextX =
-      event.clientX -
-      rect.left -
-      grabOffset.current.x;
-
-    const nextY =
-      event.clientY -
-      rect.top -
-      grabOffset.current.y;
+    const nextX = event.clientX - rect.left - grabOffset.current.x;
+    const nextY = event.clientY - rect.top - grabOffset.current.y;
 
     targetX.set(nextX);
     targetY.set(nextY);
   };
 
-  /*
-   * Release card and spring it back
-   */
+  /* Pointer Up — spring back */
   const releaseCard = (event) => {
     if (!dragging.current) return;
 
@@ -248,13 +177,9 @@ export default function ElasticIdCard() {
     pointerId.current = null;
 
     if (
-      event?.currentTarget?.hasPointerCapture?.(
-        event.pointerId
-      )
+      event?.currentTarget?.hasPointerCapture?.(event.pointerId)
     ) {
-      event.currentTarget.releasePointerCapture(
-        event.pointerId
-      );
+      event.currentTarget.releasePointerCapture(event.pointerId);
     }
 
     document.body.style.cursor = "default";
@@ -263,17 +188,11 @@ export default function ElasticIdCard() {
     targetY.set(boundsRef.current.restY);
   };
 
-  const handleDragStart = (event) => {
-    event.preventDefault();
-  };
-
-  const handleFlipPointerDown = (event) => {
-    event.stopPropagation();
-  };
-
+  const handleDragStart = (event) => event.preventDefault();
+  const handleFlipPointerDown = (event) => event.stopPropagation();
   const handleFlip = (event) => {
     event.stopPropagation();
-    setIsFlipped((previous) => !previous);
+    setIsFlipped((p) => !p);
   };
 
   return (
@@ -282,45 +201,21 @@ export default function ElasticIdCard() {
       className="elastic-container"
       onPointerMove={handlePointerMove}
     >
-      {/* Ambient background glow */}
       <div className="ambient-glow" />
 
-      {/* =====================================================
-          LANYARD
-      ====================================================== */}
+      {/* Lanyard SVG */}
       <svg
         className="lanyard-svg-layer"
         viewBox="0 0 1000 680"
         preserveAspectRatio="none"
       >
         <defs>
-          <linearGradient
-            id="strapGrad"
-            x1="0"
-            y1="0"
-            x2="0"
-            y2="1"
-          >
-            <stop
-              offset="0%"
-              stopColor="#020617"
-            />
-            <stop
-              offset="35%"
-              stopColor="#334155"
-            />
-            <stop
-              offset="50%"
-              stopColor="#cbd5e1"
-            />
-            <stop
-              offset="65%"
-              stopColor="#334155"
-            />
-            <stop
-              offset="100%"
-              stopColor="#020617"
-            />
+          <linearGradient id="strapGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#020617" />
+            <stop offset="35%" stopColor="#334155" />
+            <stop offset="50%" stopColor="#cbd5e1" />
+            <stop offset="65%" stopColor="#334155" />
+            <stop offset="100%" stopColor="#020617" />
           </linearGradient>
 
           <filter
@@ -330,23 +225,11 @@ export default function ElasticIdCard() {
             width="160%"
             height="160%"
           >
-            <feGaussianBlur
-              in="SourceAlpha"
-              stdDeviation="4"
-            />
-
-            <feOffset
-              dx="0"
-              dy="5"
-            />
-
+            <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+            <feOffset dx="0" dy="5" />
             <feComponentTransfer>
-              <feFuncA
-                type="linear"
-                slope="0.55"
-              />
+              <feFuncA type="linear" slope="0.55" />
             </feComponentTransfer>
-
             <feMerge>
               <feMergeNode />
               <feMergeNode in="SourceGraphic" />
@@ -362,7 +245,6 @@ export default function ElasticIdCard() {
           strokeLinecap="round"
           filter="url(#strapShadow)"
         />
-
         <path
           d={lanyardPath}
           stroke="rgba(147, 197, 253, 0.45)"
@@ -373,9 +255,7 @@ export default function ElasticIdCard() {
         />
       </svg>
 
-      {/* =====================================================
-          METAL CLIP
-      ====================================================== */}
+      {/* Metal Clip */}
       <div
         className="lanyard-clip"
         style={{
@@ -388,13 +268,10 @@ export default function ElasticIdCard() {
           <div className="clip-hole" />
           <div className="clip-highlight" />
         </div>
-
         <div className="clip-ring" />
       </div>
 
-      {/* =====================================================
-          CARD
-      ====================================================== */}
+      {/* Card */}
       <motion.div
         className="card-perspective-container"
         style={{
@@ -411,7 +288,6 @@ export default function ElasticIdCard() {
         onPointerCancel={releaseCard}
         onDragStart={handleDragStart}
       >
-        {/* Flip button */}
         <button
           type="button"
           className="flip-btn"
@@ -422,113 +298,79 @@ export default function ElasticIdCard() {
           {isFlipped ? "Front" : "Back"}
         </button>
 
-        <div
-          className={`card-inner-3d ${
-            isFlipped ? "is-flipped" : ""
-          }`}
-        >
-        {/* =================================================
-    FRONT SIDE
-================================================== */}
-<div className="card-face card-front">
-  <div className="card-slot" />
+        <div className={`card-inner-3d ${isFlipped ? "is-flipped" : ""}`}>
+          {/* ==================== FRONT ==================== */}
+          <div className="card-face card-front">
+            <div className="card-slot" />
+            <div className="card-glare" />
+            <div className="card-shine" />
 
-  <div className="card-glare" />
-  <div className="card-shine" />
+            <div className="card-header-box">
+              <div className="avatar-badge">MD</div>
 
-  {/* Header */}
-  <div className="card-header-box">
-    <div className="avatar-badge">MD</div>
+              <div className="card-header-text">
+                <div className="card-role-title">SOLUTION</div>
+                <div className="card-role-sub">ARCHITECT</div>
+              </div>
 
-    <div className="card-header-text">
-      <div className="card-role-title">
-        SOLUTION
-      </div>
+              <div className="header-status-dot" />
+            </div>
 
-      <div className="card-role-sub">
-        ARCHITECT
-      </div>
-    </div>
+            <div className="image-frame">
+              <img
+                src="/pic.jpg"
+                alt="Muhammad Danish"
+                draggable={false}
+                className="card-img"
+                onError={(event) => {
+                  event.currentTarget.onerror = null;
+                  event.currentTarget.src =
+                    "https://ui-avatars.com/api/?name=Muhammad+Danish&size=500&background=090d16&color=f4d58d&bold=true";
+                }}
+              />
 
-    <div className="header-status-dot" />
-  </div>
+              <div className="image-vignette" />
+              <div className="image-border-glow" />
+              <div className="image-tag">FULL STACK</div>
+            </div>
 
-  {/* Profile Image */}
-  <div className="image-frame">
-    <img
-      src="/pic.jpg"
-      alt="Muhammad Danish"
-      draggable={false}
-      className="card-img"
-      onError={(event) => {
-        event.currentTarget.onerror = null;
-        event.currentTarget.src =
-          "https://ui-avatars.com/api/?name=Muhammad+Danish&size=500&background=090d16&color=f4d58d&bold=true";
-      }}
-    />
+            <div className="card-details">
+              <h3 className="card-user-name">Muhammad Danish</h3>
 
-    <div className="image-vignette" />
-    <div className="image-border-glow" />
+              <p className="card-user-position">Software Engineer</p>
 
-    <div className="image-tag">
-      FULL STACK
-    </div>
-  </div>
+              <div className="card-user-location">
+                <span className="location-pin">●</span>
+                <span>Karachi, Pakistan</span>
+              </div>
 
-  {/* User Details */}
-  <div className="card-details">
-    <h3 className="card-user-name">
-      Muhammad Danish
-    </h3>
+              <div className="card-contact-details">
+                <div className="card-contact-row">
+                  <span className="contact-icon">✉</span>
+                  <span className="contact-value email-value">
+                    softwareengineer.danish@gmail.com
+                  </span>
+                </div>
 
-    <p className="card-user-position">
-   Software Engineer
-    </p>
+                <div className="card-contact-row">
+                  <span className="contact-icon">☎</span>
+                  <span className="contact-value">+92 322 8714966</span>
+                </div>
+              </div>
 
-    <div className="card-user-location">
-      <span className="location-pin">●</span>
-      <span>Karachi, Pakistan</span>
-    </div>
+              <div className="card-footer-strip">
+                <span className="id-tag">REACT · NEXT.JS · .NET</span>
+                <span className="id-status">PROFESSIONAL</span>
+              </div>
+            </div>
+          </div>
 
-    {/* Contact Information */}
-    <div className="card-contact-details">
-      <div className="card-contact-row">
-        <span className="contact-icon">✉</span>
-        <span className="contact-value email-value">
-          softwareengineer.danish@gmail.com
-        </span>
-      </div>
-
-      <div className="card-contact-row">
-        <span className="contact-icon">☎</span>
-        <span className="contact-value">
-          +92 322 8714966
-        </span>
-      </div>
-    </div>
-
-    {/* Footer */}
-    <div className="card-footer-strip">
-      <span className="id-tag">
-        REACT · NEXT.JS · .NET
-      </span>
-
-      <span className="id-status">
-        PROFESSIONAL
-      </span>
-    </div>
-  </div>
-</div>
-          {/* =================================================
-              BACK SIDE
-          ================================================== */}
+          {/* ==================== BACK ==================== */}
           <div className="card-face card-back">
             <div className="card-slot" />
 
             <div className="back-brand">
-              <span>
-                MUHAMMAD DANISH
-              </span>
+              <span>MUHAMMAD DANISH</span>
             </div>
 
             <div className="back-magnetic-strip">
@@ -536,13 +378,9 @@ export default function ElasticIdCard() {
             </div>
 
             <div className="back-content">
-              <p className="back-label">
-                PROFESSIONAL PROFILE
-              </p>
+              <p className="back-label">PROFESSIONAL PROFILE</p>
 
-              <h3 className="back-name">
-              Software Engineer
-              </h3>
+              <h3 className="back-name">Software Engineer</h3>
 
               <p className="back-tech-stack">
                 React · Next.js · .NET · Python · Azure
@@ -551,9 +389,14 @@ export default function ElasticIdCard() {
               <div className="back-qr-placeholder">
                 <img
                   src="/qr.png"
-                  alt="Muhammad Danish authentic QR code"
+                  alt="QR"
                   className="authentic-qr"
                   draggable={false}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src =
+                      "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MuhammadDanish-SolutionArchitect";
+                  }}
                 />
               </div>
 
@@ -562,24 +405,14 @@ export default function ElasticIdCard() {
               </p>
 
               <div className="back-contact">
-                <span>
-                  softwareengineer.danish@gmail.com
-                </span>
-
-                <span>
-                  +92 322 8714966
-                </span>
-
-                <span>
-                  Karachi, Pakistan
-                </span>
+                <span>softwareengineer.danish@gmail.com</span>
+                <span>+92 322 8714966</span>
+                <span>Karachi, Pakistan</span>
               </div>
             </div>
 
             <div className="card-footer-strip back-footer">
-              <span>
-                SOFTWARE ENGINEER
-              </span>
+              <span>SOFTWARE ENGINEER</span>
             </div>
           </div>
         </div>
