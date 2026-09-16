@@ -3,10 +3,9 @@ import { Helmet, HelmetProvider } from "react-helmet-async";
 import Typewriter from "typewriter-effect";
 import { introdata, meta } from "../../content_option";
 import { Link } from "react-router-dom";
+import ElasticIdCard from "./ElasticIdCard";
 
 export const Home = () => {
-  const [imageLoaded, setImageLoaded] = useState(false);
-
   return (
     <HelmetProvider>
       <section id="home" className="home-section">
@@ -15,96 +14,74 @@ export const Home = () => {
           <title>{meta.title}</title>
           <meta name="description" content={meta.description} />
         </Helmet>
-        
-        <div className="home-container">
-          {/* Left Content */}
-          <div className="home-content">
-            <div className="home-text">
-              <span className="home-greeting">Welcome to my portfolio</span>
-              <h2 className="home-title">{introdata.title}</h2>
-              <h1 className="home-typewriter">
-                <Typewriter
-                  options={{
-                    strings: [
-                      introdata.animated.first,
-                      introdata.animated.second,
-                      introdata.animated.third,
-                    ],
-                    autoStart: true,
-                    loop: true,
-                    deleteSpeed: 10,
-                    delay: 50,
-                  }}
-                />
-              </h1>
-              <p className="home-description">{introdata.description}</p>
-              
-              <div className="home-buttons">
-                <Link to="/portfolio" className="btn-primary">
-                  <i className="fas fa-folder-open"></i>
-                  My Portfolio
-                </Link>
-                <Link to="/contact" className="btn-secondary">
-                  <i className="fas fa-paper-plane"></i>
-                  Contact Me
-                </Link>
-              </div>
 
-              <div className="home-tech-stack">
-                <span className="tech-label">Tech Stack:</span>
-                <div className="tech-tags">
-                  <span className="tech-tag">.NET</span>
-                  <span className="tech-tag">Next.js</span>
-                  <span className="tech-tag">React</span>
-                  <span className="tech-tag">Azure</span>
-                  <span className="tech-tag">TypeScript</span>
-                  <span className="tech-tag">SQL</span>
-                </div>
+        <div className="home-container">
+          {/* ==================== LEFT: Content ==================== */}
+          <div className="home-content">
+            <span className="home-greeting">Welcome to my portfolio</span>
+
+            <h2 className="home-title">{introdata.title}</h2>
+
+            <h1 className="home-typewriter">
+              <Typewriter
+                options={{
+                  strings: [
+                    introdata.animated.first,
+                    introdata.animated.second,
+                    introdata.animated.third,
+                  ],
+                  autoStart: true,
+                  loop: true,
+                  deleteSpeed: 10,
+                  delay: 50,
+                }}
+              />
+            </h1>
+
+            <p className="home-description">{introdata.description}</p>
+
+            <div className="home-buttons">
+              <Link to="/portfolio" className="btn-primary">
+                <i className="fas fa-folder-open"></i>
+                My Portfolio
+              </Link>
+              <Link to="/contact" className="btn-secondary">
+                <i className="fas fa-paper-plane"></i>
+                Contact Me
+              </Link>
+            </div>
+
+            <div className="home-tech-stack">
+              <span className="tech-label">Tech Stack:</span>
+              <div className="tech-tags">
+                <span className="tech-tag">.NET</span>
+                <span className="tech-tag">Next.js</span>
+                <span className="tech-tag">React</span>
+                <span className="tech-tag">Azure</span>
+                <span className="tech-tag">TypeScript</span>
+                <span className="tech-tag">SQL</span>
               </div>
             </div>
           </div>
 
-          {/* Right Image - BIGGER & BETTER */}
-          <div className="home-image">
-            <div className="image-wrapper">
-              {!imageLoaded && (
-                <div className="image-loader">
-                  <div className="loader-spinner"></div>
-                </div>
-              )}
-              <img 
-                src={introdata.your_img_url} 
-                alt="Muhammad Danish" 
-                className="profile-image"
-                style={{ display: imageLoaded ? 'block' : 'none' }}
-                onLoad={() => setImageLoaded(true)}
-                onError={(e) => {
-                  setImageLoaded(true);
-                  e.target.onerror = null;
-                  e.target.src = "https://ui-avatars.com/api/?name=Muhammad+Danish&size=500&background=1a1a2e&color=ffffff&bold=true&font-size=0.5";
-                }}
-              />
-              <div className="image-glow"></div>
-              <div className="image-ring"></div>
-              <div className="image-badge">
-                <span> Solution Architect</span>
-              </div>
-            </div>
+          {/* ==================== RIGHT: Elastic ID Card ==================== */}
+          <div className="home-id-card">
+            <ElasticIdCard />
           </div>
         </div>
 
-        {/* Floating Stats */}
+        {/* ==================== Floating Stats ==================== */}
         <div className="floating-stats">
           <div className="stat-card">
             <span className="stat-number">3+</span>
             <span className="stat-label">Years Experience</span>
           </div>
           <div className="stat-card">
-            <span className="stat-number">11+</span>
+            <span className="stat-number">15+</span>
             <span className="stat-label">Projects</span>
           </div>
           <div className="stat-card">
-            <span className="stat-number">7</span>
+            <span className="stat-number">9</span>
             <span className="stat-label">Live Deployments</span>
           </div>
           <div className="stat-card">
@@ -125,7 +102,7 @@ export const Home = () => {
           overflow: hidden;
         }
 
-        /* Background Glow */
+        /* Background glows */
         .home-section::before {
           content: '';
           position: absolute;
@@ -161,13 +138,10 @@ export const Home = () => {
           z-index: 1;
         }
 
-        /* Left Content */
+        /* ==================== LEFT CONTENT ==================== */
         .home-content {
           flex: 1;
-        }
-
-        .home-text {
-          max-width: 700px;
+          min-width: 0;
         }
 
         .home-greeting {
@@ -187,7 +161,7 @@ export const Home = () => {
           font-size: 2rem;
           font-weight: 500;
           color: var(--text-color);
-          opacity: 0.8;
+          opacity: 0.85;
           margin-bottom: 0.5rem;
         }
 
@@ -205,9 +179,9 @@ export const Home = () => {
         .home-description {
           color: var(--text-color);
           opacity: 0.7;
-          font-size: 1.1rem;
-          line-height: 1.8;
-          max-width: 600px;
+          font-size: 1.05rem;
+          line-height: 1.75;
+          max-width: 620px;
           margin-bottom: 2rem;
         }
 
@@ -219,7 +193,8 @@ export const Home = () => {
           margin-bottom: 2rem;
         }
 
-        .btn-primary, .btn-secondary {
+        .btn-primary,
+        .btn-secondary {
           padding: 0.8rem 2.2rem;
           border-radius: 10px;
           font-size: 1rem;
@@ -242,18 +217,20 @@ export const Home = () => {
         .btn-primary:hover {
           transform: translateY(-3px);
           box-shadow: 0 8px 30px rgba(59, 130, 246, 0.5);
+          color: #fff;
         }
 
         .btn-secondary {
-          background: var(--bg-color);
+          background: transparent;
           color: var(--text-color);
-          border: 1px solid rgba(255,255,255,0.1);
+          border: 1px solid rgba(255, 255, 255, 0.15);
         }
 
         .btn-secondary:hover {
-          background: rgba(255,255,255,0.05);
+          background: rgba(255, 255, 255, 0.05);
           transform: translateY(-3px);
-          border-color: rgba(59, 130, 246, 0.3);
+          border-color: rgba(59, 130, 246, 0.4);
+          color: var(--text-color);
         }
 
         /* Tech Stack */
@@ -294,130 +271,20 @@ export const Home = () => {
           box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
         }
 
-        /* Right Image - BIGGER */
-        .home-image {
-          flex: 0 0 480px;
+        /* ==================== RIGHT: ID CARD ==================== */
+        .home-id-card {
+          flex: 0 0 460px;
           display: flex;
           justify-content: center;
           align-items: center;
-        }
-
-        .image-wrapper {
           position: relative;
-          width: 440px;
-          height: 440px;
+          min-height: 600px;
+          /* ✅ No background — parent theme handles it */
+          background: transparent;
+          border-radius: 0;
         }
 
-        /* Loader */
-        .image-loader {
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          z-index: 3;
-        }
-
-        .loader-spinner {
-          width: 50px;
-          height: 50px;
-          border: 3px solid rgba(255,255,255,0.1);
-          border-top: 3px solid #3b82f6;
-          border-radius: 50%;
-          animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
-
-        .profile-image {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          border-radius: 50%;
-          border: 4px solid rgba(255,255,255,0.1);
-          position: relative;
-          z-index: 2;
-          transition: all 0.5s ease;
-          box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
-
-        .profile-image:hover {
-          transform: scale(1.03);
-          border-color: rgba(59, 130, 246, 0.5);
-          box-shadow: 0 30px 80px rgba(59, 130, 246, 0.2);
-        }
-
-        /* Glow Effect */
-        .image-glow {
-          position: absolute;
-          width: 100%;
-          height: 100%;
-          border-radius: 50%;
-          background: radial-gradient(circle, rgba(59, 130, 246, 0.2), transparent 70%);
-          top: 0;
-          left: 0;
-          z-index: 1;
-          animation: pulseGlow 3s ease-in-out infinite;
-        }
-
-        @keyframes pulseGlow {
-          0%, 100% {
-            transform: scale(1);
-            opacity: 0.6;
-          }
-          50% {
-            transform: scale(1.08);
-            opacity: 1;
-          }
-        }
-
-        /* Rotating Ring */
-        .image-ring {
-          position: absolute;
-          width: 105%;
-          height: 105%;
-          border-radius: 50%;
-          top: -2.5%;
-          left: -2.5%;
-          border: 2px dashed rgba(59, 130, 246, 0.2);
-          z-index: 0;
-          animation: spinRing 20s linear infinite;
-        }
-
-        @keyframes spinRing {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
-
-        /* Badge */
-        .image-badge {
-          position: absolute;
-          bottom: 30px;
-          right: -15px;
-          background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-          color: #fff;
-          padding: 0.6rem 1.2rem;
-          border-radius: 25px;
-          font-size: 0.8rem;
-          font-weight: 600;
-          z-index: 3;
-          box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
-          animation: bounceBadge 2s ease-in-out infinite;
-          white-space: nowrap;
-        }
-
-        @keyframes bounceBadge {
-          0%, 100% {
-            transform: translateY(0) scale(1);
-          }
-          50% {
-            transform: translateY(-8px) scale(1.02);
-          }
-        }
-
-        /* Floating Stats */
+        /* ==================== STATS ==================== */
         .floating-stats {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
@@ -434,7 +301,7 @@ export const Home = () => {
           padding: 1.5rem;
           border-radius: 12px;
           text-align: center;
-          border: 1px solid rgba(255,255,255,0.06);
+          border: 1px solid rgba(255, 255, 255, 0.06);
           transition: all 0.3s ease;
           backdrop-filter: blur(10px);
         }
@@ -442,7 +309,7 @@ export const Home = () => {
         .stat-card:hover {
           transform: translateY(-8px);
           border-color: rgba(59, 130, 246, 0.3);
-          box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
 
         .stat-number {
@@ -462,23 +329,18 @@ export const Home = () => {
           font-size: 0.875rem;
         }
 
-        /* Animations */
         @keyframes fadeIn {
           from { opacity: 0; transform: translateY(20px); }
           to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Responsive */
+        /* ==================== RESPONSIVE ==================== */
         @media (max-width: 1200px) {
           .home-container {
             gap: 3rem;
           }
-          .home-image {
-            flex: 0 0 380px;
-          }
-          .image-wrapper {
-            width: 360px;
-            height: 360px;
+          .home-id-card {
+            flex: 0 0 400px;
           }
         }
 
@@ -486,33 +348,28 @@ export const Home = () => {
           .home-container {
             flex-direction: column-reverse;
             text-align: center;
-            gap: 2.5rem;
+            gap: 3rem;
           }
 
-          .home-text {
+          .home-content {
             max-width: 100%;
           }
 
           .home-description {
-            max-width: 100%;
             margin-left: auto;
             margin-right: auto;
           }
 
-          .home-buttons {
-            justify-content: center;
-          }
-
+          .home-buttons,
           .home-tech-stack {
             justify-content: center;
           }
 
-          .home-image {
-            flex: 0 0 320px;
-          }
-          .image-wrapper {
-            width: 300px;
-            height: 300px;
+          .home-id-card {
+            flex: 0 0 auto;
+            width: 100%;
+            max-width: 420px;
+            min-height: 560px;
           }
 
           .floating-stats {
@@ -538,19 +395,9 @@ export const Home = () => {
             min-height: 3rem;
           }
 
-          .home-image {
-            flex: 0 0 240px;
-          }
-          .image-wrapper {
-            width: 220px;
-            height: 220px;
-          }
-
-          .image-badge {
-            font-size: 0.65rem;
-            padding: 0.3rem 0.8rem;
-            bottom: 15px;
-            right: -5px;
+          .home-id-card {
+            max-width: 340px;
+            min-height: 480px;
           }
 
           .floating-stats {
@@ -571,7 +418,8 @@ export const Home = () => {
             align-items: center;
           }
 
-          .btn-primary, .btn-secondary {
+          .btn-primary,
+          .btn-secondary {
             width: 100%;
             justify-content: center;
           }
