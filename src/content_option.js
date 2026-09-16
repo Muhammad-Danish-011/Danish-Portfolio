@@ -369,7 +369,7 @@ const featuredProjects = [
         description: "Comprehensive all-in-one operations suite for managing inventory, office assets, and cross-branch provisioning. Features multi-office asset tracking, automated stock alerts, procurement workflows, and real-time operational analytics.",
         tech: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
         image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop",
-        liveUrl: "https://office-managment-jade.vercel.app/",
+        liveUrl: "https://office.erpuml.com/",
         githubUrl: "#",
         category: "Enterprise",
         date: "2025",
