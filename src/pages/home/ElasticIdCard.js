@@ -10,8 +10,10 @@ import "./ElasticIdCard.css";
 
 export default function ElasticIdCard() {
   const containerRef = useRef(null);
+  const cardRef = useRef(null);
 
   const [isFlipped, setIsFlipped] = useState(false);
+  const [stageSize, setStageSize] = useState({ width: 1000, height: 700 });
   const [lanyardPath, setLanyardPath] = useState("");
   const [clipPos, setClipPos] = useState({ x: 0, y: 0 });
 
@@ -21,28 +23,29 @@ export default function ElasticIdCard() {
 
   const boundsRef = useRef({
     centerX: 0,
-    restY: 260,
+    restY: 320,
+    cardHeight: 440,
   });
 
   /* Target position (pointer controlled) */
   const targetX = useMotionValue(0);
-  const targetY = useMotionValue(260);
+  const targetY = useMotionValue(320);
 
-  /* Spring follows target with elastic feel */
+  /* A slightly under-damped spring gives a believable lanyard bounce. */
   const cardX = useSpring(targetX, {
-    stiffness: 180,
-    damping: 16,
-    mass: 1.1,
+    stiffness: 145,
+    damping: 17,
+    mass: 0.9,
   });
 
   const cardY = useSpring(targetY, {
-    stiffness: 180,
-    damping: 16,
-    mass: 1.1,
+    stiffness: 145,
+    damping: 17,
+    mass: 0.9,
   });
 
   const restX = useMotionValue(0);
-  const restY = useMotionValue(260);
+  const restY = useMotionValue(320);
 
   const dx = useTransform([cardX, restX], ([x, rx]) => x - rx);
   const dy = useTransform([cardY, restY], ([y, ry]) => y - ry);
@@ -59,26 +62,25 @@ export default function ElasticIdCard() {
     [-25, -9, 0, 9, 25]
   );
 
+  /* The badge rolls with the pull, then settles back naturally. */
   const rotateZ = useTransform(
     dx,
-    [-300, -100, 0, 100, 300],
-    [-11, -4, 0, 4, 11]
+    [-360, -180, 0, 180, 360],
+    [-32, -16, 0, 16, 32]
   );
 
-  /* Initialize card position */
+  /* Keep the card and lanyard aligned at every screen size. */
   useEffect(() => {
     const updatePosition = () => {
       if (!containerRef.current) return;
 
       const rect = containerRef.current.getBoundingClientRect();
+      const cardHeight = cardRef.current?.offsetHeight || 440;
       const centerX = rect.width / 2;
-      const restYValue = 260;
+      const restYValue = Math.max(cardHeight / 2 + 24, rect.height * 0.48);
+      setStageSize({ width: rect.width, height: rect.height });
 
-      boundsRef.current = {
-        centerX,
-        restY: restYValue,
-      };
-
+      boundsRef.current = { centerX, restY: restYValue, cardHeight };
       restX.set(centerX);
       restY.set(restYValue);
 
@@ -89,42 +91,38 @@ export default function ElasticIdCard() {
     };
 
     updatePosition();
+    const observer = new ResizeObserver(updatePosition);
+    if (containerRef.current) observer.observe(containerRef.current);
+    if (cardRef.current) observer.observe(cardRef.current);
     window.addEventListener("resize", updatePosition);
-    return () => window.removeEventListener("resize", updatePosition);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updatePosition);
+    };
   }, [restX, restY, targetX, targetY]);
 
-  /* Lanyard path calculation */
+  /* One continuous fabric strap runs from the top anchor to the card clip. */
   useAnimationFrame(() => {
     const cx = cardX.get();
     const cy = cardY.get();
+    const { centerX, cardHeight } = boundsRef.current;
 
-    const ax = boundsRef.current.centerX;
-    const ay = 0;
-
+    const anchorX = centerX;
+    const anchorY = -10;
     const ropeX = cx;
-    const ropeY = cy - 220;
+    const ropeY = cy - cardHeight / 2 + 14;
+    const distanceX = ropeX - anchorX;
+    const distanceY = Math.max(0, ropeY - anchorY);
+    const pull = Math.min(34, Math.abs(distanceX) * 0.075);
+    const sag = Math.min(42, 12 + Math.abs(distanceX) * 0.10);
 
-    const distanceX = ropeX - ax;
-    const distanceY = ropeY - ay;
+    const path = `M ${anchorX} ${anchorY}
+      C ${anchorX + distanceX * 0.12 - pull * 0.25} ${anchorY + distanceY * 0.34 + sag},
+        ${ropeX - distanceX * 0.12} ${ropeY - distanceY * 0.18 + sag * 0.25},
+        ${ropeX} ${ropeY}`;
 
-    const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
-    const horizontalStretch = Math.abs(distanceX);
-
-    const sag = Math.min(
-      12 + horizontalStretch * 0.22 + distance * 0.08,
-      80
-    );
-
-    const cp1x = ax + distanceX * 0.18;
-    const cp1y = ay + distanceY * 0.18 + sag;
-
-    const cp2x = ax + distanceX * 0.82;
-    const cp2y = ay + distanceY * 0.78 + sag * 0.45;
-
-    setLanyardPath(
-      `M ${ax} ${ay} C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${ropeX} ${ropeY}`
-    );
-
+    setLanyardPath(path);
     setClipPos({ x: ropeX, y: ropeY });
   });
 
@@ -206,16 +204,16 @@ export default function ElasticIdCard() {
       {/* Lanyard SVG */}
       <svg
         className="lanyard-svg-layer"
-        viewBox="0 0 1000 680"
+        viewBox={`0 0 ${stageSize.width} ${stageSize.height}`}
         preserveAspectRatio="none"
       >
         <defs>
-          <linearGradient id="strapGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#020617" />
-            <stop offset="35%" stopColor="#334155" />
-            <stop offset="50%" stopColor="#cbd5e1" />
-            <stop offset="65%" stopColor="#334155" />
-            <stop offset="100%" stopColor="#020617" />
+          <linearGradient id="strapGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#111827" />
+            <stop offset="22%" stopColor="#475569" />
+            <stop offset="50%" stopColor="#94a3b8" />
+            <stop offset="76%" stopColor="#334155" />
+            <stop offset="100%" stopColor="#0f172a" />
           </linearGradient>
 
           <filter
@@ -240,16 +238,15 @@ export default function ElasticIdCard() {
         <path
           d={lanyardPath}
           stroke="url(#strapGrad)"
-          strokeWidth="18"
+          strokeWidth="11"
           fill="none"
           strokeLinecap="round"
           filter="url(#strapShadow)"
         />
         <path
           d={lanyardPath}
-          stroke="rgba(147, 197, 253, 0.45)"
-          strokeWidth="2"
-          strokeDasharray="3 5"
+          stroke="rgba(226, 232, 240, 0.55)"
+          strokeWidth="1.2"
           fill="none"
           strokeLinecap="round"
         />
@@ -273,6 +270,7 @@ export default function ElasticIdCard() {
 
       {/* Card */}
       <motion.div
+        ref={cardRef}
         className="card-perspective-container"
         style={{
           left: cardX,
@@ -294,8 +292,8 @@ export default function ElasticIdCard() {
           onPointerDown={handleFlipPointerDown}
           onClick={handleFlip}
         >
-          <span className="flip-icon">↻</span>
-          {isFlipped ? "Front" : "Back"}
+          <span className="flip-icon">⟳</span>
+          {isFlipped ? "Show front" : "Show back"}
         </button>
 
         <div className={`card-inner-3d ${isFlipped ? "is-flipped" : ""}`}>
@@ -309,8 +307,8 @@ export default function ElasticIdCard() {
               <div className="avatar-badge">MD</div>
 
               <div className="card-header-text">
-                <div className="card-role-title">SOLUTION</div>
-                <div className="card-role-sub">ARCHITECT</div>
+                <div className="card-role-title">UNIVERSAL MOTORS</div>
+                <div className="card-role-sub">SOLUTION ARCHITECT</div>
               </div>
 
               <div className="header-status-dot" />
@@ -331,13 +329,13 @@ export default function ElasticIdCard() {
 
               <div className="image-vignette" />
               <div className="image-border-glow" />
-              <div className="image-tag">FULL STACK</div>
+              <div className="image-tag">TECHNOLOGY • ENGINEERING</div>
             </div>
 
             <div className="card-details">
               <h3 className="card-user-name">Muhammad Danish</h3>
 
-              <p className="card-user-position">Software Engineer</p>
+              <p className="card-user-position">Solution Architect  |  Software Engineer</p>
 
               <div className="card-user-location">
                 <span className="location-pin">●</span>
@@ -359,8 +357,8 @@ export default function ElasticIdCard() {
               </div>
 
               <div className="card-footer-strip">
-                <span className="id-tag">REACT · NEXT.JS · .NET</span>
-                <span className="id-status">PROFESSIONAL</span>
+                <span className="id-tag">REACT  ·  NEXT.JS  ·  .NET  ·  AZURE</span>
+                <span className="id-status">DIGITAL ID</span>
               </div>
             </div>
           </div>
@@ -380,11 +378,12 @@ export default function ElasticIdCard() {
             <div className="back-content">
               <p className="back-label">PROFESSIONAL PROFILE</p>
 
-              <h3 className="back-name">Software Engineer</h3>
+              <h3 className="back-name">Solution Architect</h3>
 
               <p className="back-tech-stack">
-                React · Next.js · .NET · Python · Azure
+                Full-stack engineering, cloud architecture and application development
               </p>
+              <p className="back-tech-list">React  •  Next.js  •  .NET  •  Python  •  Azure  •  SQL</p>
 
               <div className="back-qr-placeholder">
                 <img
