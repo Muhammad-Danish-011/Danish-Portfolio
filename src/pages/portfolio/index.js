@@ -63,7 +63,7 @@ export const Portfolio = () => {
       icon: <FaBuilding />,
       image:
         "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop",
-      liveUrl: "https://www.universalmotors.pk",
+      liveUrl: "https://www.universalmotorspakistan.com/",
       githubUrl:
         "https://github.com/Muhammad-Danish-011/Universal-Motors-Pakistan",
       category: "Corporate",
@@ -78,7 +78,7 @@ export const Portfolio = () => {
       icon: <FaServer />,
       image:
         "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
-      liveUrl: "https://erp.universalmotorsltd.com",
+      liveUrl: "http://erpuml.com/",
       githubUrl: "https://github.com/Muhammad-Danish-011/UM-ERP",
       category: "Enterprise",
       date: "2025-2026",
