@@ -316,7 +316,7 @@ export default function ElasticIdCard() {
 
             <div className="image-frame">
               <img
-                src="/pic.jpg"
+                src="/pic.JPG"
                 alt="Muhammad Danish"
                 draggable={false}
                 className="card-img"
